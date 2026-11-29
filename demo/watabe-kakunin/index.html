@@ -4,6 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&text=%F0%9D%84%9E&display=swap" rel="stylesheet">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -528,6 +529,7 @@
 .score .sl,.score .bar{stroke:#a9cfe0;stroke-width:1.2}
 .score .ts{fill:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:26px}
 .score .title{fill:var(--mute);font-size:12px;letter-spacing:.12em}
+.score .clef{font-family:'Noto Music',serif;font-size:62px;fill:var(--ink)}
 .nt{transition:opacity .35s,transform .35s cubic-bezier(.2,.9,.3,1.3);transform-box:fill-box}
 .nt.new{opacity:0;transform:translateY(-14px)}.nt.out{opacity:0;transition:opacity .6s}
 .nt .hd{fill:var(--ink)}.nt .st{stroke:var(--ink);stroke-width:1.6}.nt .hd.half{fill:none;stroke:var(--ink);stroke-width:2}
@@ -588,6 +590,9 @@
 .r-fee small{display:block;font-size:12.5px;color:var(--sub);font-weight:500}
 .r-mail a{color:var(--c600);font-weight:700}
 .news{background:var(--white)}
+.kyozai{max-width:560px;margin:0 auto 34px;background:#fff;border-radius:var(--round);padding:12px;box-shadow:var(--shadow)}
+.kyozai img{width:100%;height:auto;border-radius:12px}
+.kyozai figcaption{text-align:center;font-size:13px;color:var(--sub);font-weight:700;margin-top:10px}
 /* 表紙の細い線の輪は最初の見本のまま（11/29 社長「色が多い」で太く濃くしたのを戻した） */
 /* 細い線の輪もゆっくり（見本は7秒→11秒） */
 .ripple{animation-duration:11s}.ripple:nth-child(2){animation-delay:3.67s}.ripple:nth-child(3){animation-delay:7.33s}
@@ -702,7 +707,7 @@
         <text class="title" x="40" y="22" id="staff-title">よろこびの歌（ベートーヴェン）</text>
         <g><line class="sl" x1="20" y1="70" x2="590" y2="70"/><line class="sl" x1="20" y1="85" x2="590" y2="85"/><line class="sl" x1="20" y1="100" x2="590" y2="100"/><line class="sl" x1="20" y1="115" x2="590" y2="115"/><line class="sl" x1="20" y1="130" x2="590" y2="130"/>
           <line class="bar" x1="20" y1="70" x2="20" y2="130"/><line class="bar" x1="590" y1="70" x2="590" y2="130"/></g>
-        <text class="ts" x="36" y="97">4</text><text class="ts" x="36" y="127">4</text>
+        <text class="clef" x="46" y="136" text-anchor="middle" aria-hidden="true">&#x1D11E;</text><text class="ts" x="80" y="97">4</text><text class="ts" x="80" y="127">4</text>
         <g id="notes"></g>
       </svg>
     </div>
@@ -776,6 +781,7 @@
       <h2>小さなお子さまのコース</h2>
       <p>ピアノの前の、はじめの一歩。リトミックは、リトミック研究センターの認定教室です。</p>
     </div>
+    <figure class="kyozai rv"><img src="kyozai.jpg" alt="リトミックで使う教材（おさんぽのーと・カード・楽器など）" width="1100" height="1100" loading="lazy"><figcaption>リトミックで使う教材</figcaption></figure>
     <div class="p-grid">
       <div class="pcard course-card rv" id="pre">
         <div class="picon"><svg width="54" height="54" viewBox="0 0 60 60" fill="none">
@@ -1290,7 +1296,7 @@
   function el(t,a){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); return e; }
   function write(m,half){
     if(count>=MAX) clear(false);
-    var nx=80+count*34, s=step(m), y=130-s*7.5, grp=el('g',{'class':'nt new now'});
+    var nx=118+count*31, s=step(m), y=130-s*7.5, grp=el('g',{'class':'nt new now'});
     [].forEach.call(g.querySelectorAll('.now'),function(n){n.classList.remove('now')});
     for(var ls=-2; ls>=s; ls-=2) grp.appendChild(el('line',{'class':'lg',x1:nx-11,x2:nx+11,y1:130-ls*7.5,y2:130-ls*7.5}));
     for(ls=10; ls<=s; ls+=2) grp.appendChild(el('line',{'class':'lg',x1:nx-11,x2:nx+11,y1:130-ls*7.5,y2:130-ls*7.5}));
