@@ -590,9 +590,14 @@
 .r-fee small{display:block;font-size:12.5px;color:var(--sub);font-weight:500}
 .r-mail a{color:var(--c600);font-weight:700}
 .news{background:var(--white)}
-.kyozai{max-width:560px;margin:0 auto 34px;background:#fff;border-radius:var(--round);padding:12px;box-shadow:var(--shadow)}
-.kyozai img{width:100%;height:auto;border-radius:12px}
-.kyozai figcaption{text-align:center;font-size:13px;color:var(--sub);font-weight:700;margin-top:10px}
+.photos .sec-head{margin-bottom:28px}
+.photos .strip.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.photos .strip.four img{aspect-ratio:3/4}
+@media(max-width:760px){.photos .strip.four{grid-template-columns:1fr 1fr}.photos .strip.four figure:first-child{grid-column:auto}.photos .strip.four img{aspect-ratio:3/4}}
+/* コースのカード：絵の代わりに淡い色の帯（11/29 社長「絵がAIっぽいから嫌」） */
+.course-card{border-top:10px solid var(--mint-l);padding-top:30px}
+.course-card:nth-child(2){border-top-color:var(--c100)}
+.course-card:nth-child(3){border-top-color:var(--lemon-l)}
 /* 表紙の細い線の輪は最初の見本のまま（11/29 社長「色が多い」で太く濃くしたのを戻した） */
 /* 細い線の輪もゆっくり（見本は7秒→11秒） */
 .ripple{animation-duration:11s}.ripple:nth-child(2){animation-delay:3.67s}.ripple:nth-child(3){animation-delay:7.33s}
@@ -718,6 +723,22 @@
   </div>
 </section>
 
+<!-- ============ 教室の様子（渡部様からいただいた写真） ============ -->
+<section class="photos" id="yosu">
+  <div class="inner">
+    <div class="sec-head rv">
+      <span class="en">LESSON</span>
+      <h2>教室の様子</h2>
+    </div>
+  </div>
+  <div class="strip four">
+    <figure class="rv"><img src="yosu1.jpg" alt="リトミックのレッスンの様子" width="675" height="900" loading="lazy"><figcaption>レッスンの様子</figcaption></figure>
+    <figure class="rv d1"><img src="yosu2.jpg" alt="リトミックのレッスンの様子" width="675" height="900" loading="lazy"><figcaption>レッスンの様子</figcaption></figure>
+    <figure class="rv d2"><img src="yosu3.jpg" alt="リトミックのレッスンの様子" width="675" height="900" loading="lazy"><figcaption>レッスンの様子</figcaption></figure>
+    <figure class="rv d3"><img src="kyozai.jpg" alt="リトミックで使う教材（おさんぽのーと・カード・楽器など）" width="1100" height="1100" loading="lazy"><figcaption>リトミックの教材</figcaption></figure>
+  </div>
+</section>
+
 <!-- ============ 年齢から選べるコース ============ -->
 <section class="ages dots" id="ages">
   <div class="blobs" aria-hidden="true"><span class="blob b2"></span><span class="blob b4"></span></div>
@@ -781,16 +802,8 @@
       <h2>小さなお子さまのコース</h2>
       <p>ピアノの前の、はじめの一歩。リトミックは、リトミック研究センターの認定教室です。</p>
     </div>
-    <figure class="kyozai rv"><img src="kyozai.jpg" alt="リトミックで使う教材（おさんぽのーと・カード・楽器など）" width="1100" height="1100" loading="lazy"><figcaption>リトミックで使う教材</figcaption></figure>
     <div class="p-grid">
       <div class="pcard course-card rv" id="pre">
-        <div class="picon"><svg width="54" height="54" viewBox="0 0 60 60" fill="none">
-            <rect x="6" y="16" width="48" height="30" rx="5" fill="#fff5f2"/>
-            <rect x="6" y="16" width="48" height="30" rx="5" stroke="#ff8f7e" stroke-width="4"/>
-            <rect x="15" y="16" width="5" height="18" rx="2" fill="#4a5568"/>
-            <rect x="27" y="16" width="5" height="18" rx="2" fill="#4a5568"/>
-            <rect x="40" y="16" width="5" height="18" rx="2" fill="#4a5568"/>
-          </svg></div>
         <h3>プレピアノコース</h3>
         <p class="who">2歳10か月頃〜年少さん</p>
         <div class="cyen"><span data-key="プレピアノ月謝">5,000</span><small>円／月</small></div>
@@ -799,13 +812,6 @@
         <ul class="notes"><li>ピアノコースへ進級する場合は入会金不要です。</li><li>リトミックコースへ進級する場合は入会金2,000円となります。</li><li>楽譜代は実費となります。</li></ul>
       </div>
       <div class="pcard course-card rv d1" id="ritmic">
-        <div class="picon"><svg width="54" height="54" viewBox="0 0 60 60" fill="none">
-            <path d="M30 8c-9 0-15 8-16 17l-1.4 10c-.4 2.6 1.6 5 4.3 5h26.2c2.7 0 4.7-2.4 4.3-5L46 25c-1-9-7-17-16-17Z" fill="#7fd4c1"/>
-            <rect x="26" y="2" width="8" height="10" rx="4" fill="#4a5568"/>
-            <ellipse cx="30" cy="41" rx="19" ry="4" fill="#a5e3d5"/>
-            <circle cx="30" cy="50" r="5" fill="#4a5568"/>
-            <path d="M21 24c1-4.4 4-7.6 8-8.6" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".7"/>
-          </svg></div>
         <h3>リトミックコース</h3>
         <p class="who">1歳〜（STEP1〜4）</p>
         <div class="cyen"><span data-key="リトミックのレッスン料">6,000</span><small>円／月</small></div>
@@ -815,17 +821,6 @@
         <ul class="notes"><li>体験レッスンを受けていただいた方は、入会金の割引があります。</li><li>教材費は別途となります。</li></ul>
       </div>
       <div class="pcard course-card rv d2" id="baby">
-        <div class="picon"><svg width="54" height="54" viewBox="0 0 60 60" fill="none">
-            <circle cx="30" cy="30" r="22" fill="#ffe1d9"/>
-            <circle cx="30" cy="30" r="22" stroke="#ff8f7e" stroke-width="6"/>
-            <circle cx="30" cy="30" r="15" fill="#fff5f2"/>
-            <circle cx="30" cy="6" r="4.6" fill="#ffd466"/>
-            <circle cx="51" cy="19" r="4.6" fill="#ffd466"/>
-            <circle cx="51" cy="42" r="4.6" fill="#ffd466"/>
-            <circle cx="30" cy="54" r="4.6" fill="#ffd466"/>
-            <circle cx="9" cy="42" r="4.6" fill="#ffd466"/>
-            <circle cx="9" cy="19" r="4.6" fill="#ffd466"/>
-          </svg></div>
         <h3>ベビーリトミック</h3>
         <p class="who">0歳（生後6か月〜）</p>
         <div class="cyen"><span data-key="ベビーのレッスン料">6,000</span><small>円／月</small></div>
@@ -868,7 +863,7 @@
       <h2>せんせいのこと</h2>
     </div>
     <div class="t-card rv">
-      <div class="t-face"><img src="sensei2.jpg" alt="渡部沙織 先生" width="640" height="640"></div>
+      <div class="t-face"><img src="sensei3.jpg" alt="渡部沙織 先生" width="640" height="640"></div>
       <div class="t-name">渡部 沙織</div>
       <div class="t-role">リトミック研究センター認定教室</div>
       <p class="t-bio" data-key="講師挨拶">年齢や経験、得意なことや苦手なことは一人ひとり違います。それぞれのペースを大切にしながら、基礎から丁寧に学び、音楽の楽しさや表現する喜びを感じられるレッスンを心がけています。小さな一歩を大切に、音楽とともに成長していける教室でありたいと思っています。</p>
