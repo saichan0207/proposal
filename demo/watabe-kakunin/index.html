@@ -589,6 +589,8 @@
 .r-mail a{color:var(--c600);font-weight:700}
 .news{background:var(--white)}
 /* 表紙の細い線の輪は最初の見本のまま（11/29 社長「色が多い」で太く濃くしたのを戻した） */
+/* 細い線の輪もゆっくり（見本は7秒→11秒） */
+.ripple{animation-duration:11s}.ripple:nth-child(2){animation-delay:3.67s}.ripple:nth-child(3){animation-delay:7.33s}
 /* 水面のコーラルの輪を少し発光させる（11/29 社長「少し発光させてよ」） */
 #wave{filter:drop-shadow(0 0 6px rgba(255,150,128,.45)) drop-shadow(0 0 2px rgba(255,190,170,.6))}
 .kbwrap{max-width:1080px;margin:26px auto 0;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:var(--shadow-l)}
@@ -1167,7 +1169,7 @@
     /* 指の位置は、追いかけるように少し遅れてついていく */
     mx+=(tx-mx)*0.045; my+=(ty-my)*0.045;
     gl.uniform2f(uM,mx,my);
-    gl.uniform1f(uT,(now-t0)*0.001);
+    gl.uniform1f(uT,(now-t0)*0.0006);
     gl.drawArrays(gl.TRIANGLES,0,3);
   })(t0);
 })();
