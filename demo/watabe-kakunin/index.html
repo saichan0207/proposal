@@ -1115,17 +1115,18 @@
     '  vec2 uv = gl_FragCoord.xy / r;',
     '  float a = r.x / r.y;',
     '  uv.x *= a;',
-    '  float v1 = ripple(uv, vec2(0.24 * a, 0.74), 0.0, 1.00) * 0.95;',
-    '  float v2 = ripple(uv, vec2(0.78 * a, 0.30), 2.6, 0.82) * 0.85;',
-    '  float v3 = ripple(uv, vec2(m.x * a, m.y), 0.0, 1.45) * 1.05;',
-    '  float v = clamp(v1 + v2 + v3, 0.0, 1.6);',
-    '  vec3 coral = vec3(0.98, 0.50, 0.42);',
-    '  vec3 mint  = vec3(0.30, 0.76, 0.66);',
-    '  vec3 lemon = vec3(0.96, 0.72, 0.22);',
-    '  vec3 col = (coral * v1 + mint * v2 + lemon * v3) / max(v1 + v2 + v3, 0.0001);',
+    '  float v = 0.0;',
+    '  v += ripple(uv, vec2(0.24 * a, 0.74), 0.0, 1.00) * 0.95;',
+    '  v += ripple(uv, vec2(0.78 * a, 0.30), 2.6, 0.82) * 0.85;',
+    
+    '  v += ripple(uv, vec2(m.x * a, m.y), 0.0, 1.45) * 1.05;',
+    '  v = clamp(v, 0.0, 1.6);',
+    '  vec3 coral = vec3(0.98, 0.52, 0.44);',
+    '  vec3 mint  = vec3(0.42, 0.80, 0.71);',
+    '  vec3 col = mix(coral, mint, smoothstep(0.45, 1.05, uv.y) * 0.24);',
     '  float guard = mix(0.42, 1.0, smoothstep(0.30, 0.62, uv.x / a));',
-    '  float al = (v * 0.60 + pow(v, 2.0) * 0.28) * guard;',
-    '  gl_FragColor = vec4(col, clamp(al, 0.0, 0.62));',
+    '  float al = (v * 0.52 + pow(v, 2.0) * 0.24) * guard;',
+    '  gl_FragColor = vec4(col, clamp(al, 0.0, 0.46));',
     '}'
   ].join('\n');
 
