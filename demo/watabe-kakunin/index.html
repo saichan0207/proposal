@@ -265,6 +265,68 @@ footer p{margin-top:8px}
 #hs-save{background:#f4705c;color:#fff}#hs-save:disabled{background:#777}
 #hs-quit{background:#555;color:#fff}
 .hs-on .fixed-line{display:none}
+
+/* ═══ 第6稿：最初の見本（watabe-kushiro）の色合い・動き・字体を本番に重ねる（2026-11-29 渡部様のご要望） ═══ */
+:root{--c50:#fff4f1;--c100:#ffe4de;--c400:#ff8f7e;--c500:#f4705c;--c600:#dd5a47;
+  --mint:#5fbfa8;--mint-l:#d3ece5;--lemon:#f0b93f;--lemon-l:#fdefcf;--lav:#9d8bc4;--lav-l:#e6ddf3;--sky:#6aa9c9;--sky-l:#d8eaf3;
+  --cream:#fdf7f0;--n200:#e6dbcf;--sub:#736961}
+body{background:var(--cream);-webkit-font-smoothing:antialiased}
+h1.min,h2.min,.min{font-family:"Zen Kaku Gothic New","Zen Maru Gothic",sans-serif;font-weight:700;letter-spacing:.02em}
+/* 表紙：やわらかい色がゆっくり流れる＋シャボン玉＋ふんわり浮かぶ丸 */
+.hero{background:
+  radial-gradient(70% 55% at 78% 12%,var(--c100) 0%,transparent 66%),
+  radial-gradient(58% 48% at 8% 88%,var(--c50) 0%,transparent 62%),
+  radial-gradient(40% 40% at 50% 60%,#fff3cf 0%,transparent 70%),var(--cream);
+  background-size:170% 170%,170% 170%,170% 170%,100% 100%;animation:bgDrift 26s ease-in-out infinite alternate}
+@keyframes bgDrift{0%{background-position:0% 0%,100% 20%,60% 100%,0 0}100%{background-position:12% 10%,88% 8%,48% 88%,0 0}}
+.hero>.wrap,.hero>*:not(.fx){position:relative;z-index:2}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;animation:float 18s ease-in-out infinite alternate}
+@keyframes float{0%{transform:translate(0,0) scale(1)}100%{transform:translate(18px,-22px) scale(1.06)}}
+.bub{position:absolute;bottom:-90px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75),rgba(255,255,255,.18) 42%,transparent 66%);
+  box-shadow:inset 0 0 0 1px rgba(255,143,126,.18);animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:0}12%{opacity:.9}88%{opacity:.6}100%{transform:translateY(-116vh) translateX(var(--dx)) scale(1.05);opacity:0}}
+.hero .place{display:inline-flex;align-items:center;gap:9px}
+.hero .place::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c400);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.55}}
+/* 各セクション：淡い色の帯＋水玉＋白い角丸カード */
+.path{background:var(--cream);position:relative}
+.path::before,.access::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(255,143,126,.10) 2.2px,transparent 2.4px);background-size:30px 30px}
+.path>.wrap,.access>.wrap{position:relative}
+.piano{background:linear-gradient(180deg,var(--c50),#fff8f4)}
+.c-pre{background:#fff8e2}.c-rit{background:#eaf6f2}.c-baby{background:#eaf3f8}
+.course{border-top:0}
+.piano>.wrap,.course>.wrap{background:#fff;border-radius:28px;padding:44px 44px 40px;
+  box-shadow:0 2px 4px rgba(94,36,29,.04),0 14px 36px rgba(94,36,29,.07);max-width:calc(var(--w) - 40px)}
+@media(max-width:860px){.piano>.wrap,.course>.wrap{margin:0 16px;padding:30px 22px;border-radius:22px}}
+.extra{background:var(--lemon-l)}
+.teacher{background:var(--lav-l)}
+.access{background:var(--cream);position:relative}
+.contact{background:linear-gradient(135deg,var(--c400),var(--c500));border-radius:40px 40px 0 0}
+.contact .lead{color:#fff4f1}
+/* 見出しの下に、レモン色のマーカーがすっと引かれる */
+h2.min{position:relative;display:inline-block;z-index:0}
+.piano h2.min,.course h2.min{display:inline-flex}
+h2.min::after{content:"";position:absolute;left:-4px;right:-4px;bottom:2px;height:12px;background:var(--lemon-l);
+  border-radius:99px;z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.3,1) .25s}
+.course h2.min::after,.piano h2.min::after{left:28px}
+h2.min.in::after{transform:scaleX(1)}
+.contact h2.min::after{background:rgba(255,255,255,.28)}
+/* ボタン：コーラル・ふわっと浮く影・光が走る */
+.btn{border-radius:14px;transition:transform .25s,box-shadow .25s,background .2s}
+.btn-felt{background:var(--c500);color:#fff;box-shadow:0 8px 20px rgba(255,143,126,.38);position:relative;overflow:hidden}
+.btn-felt:hover{background:var(--c600);transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,143,126,.45)}
+.btn-felt::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:shine 4.4s ease-in-out 1.8s infinite}
+@keyframes shine{0%{left:-60%}22%{left:130%}100%{left:130%}}
+.btn-ghost{background:#fff;border:0;color:var(--ink);box-shadow:0 6px 16px rgba(94,36,29,.08)}
+.btn-ghost:hover{transform:translateY(-2px);background:#fff}
+.btn-line-ivory{border-radius:14px;box-shadow:0 8px 20px rgba(94,36,29,.15)}
+.trial{border-radius:22px;box-shadow:0 10px 28px rgba(94,36,29,.12)}
+#readbar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:9997;pointer-events:none;transform:scaleX(0);transform-origin:0 50%;background:var(--c400)}
+@media (prefers-reduced-motion:reduce){.hero,.blob,.bub,.btn-felt::after,.hero .place::before{animation:none!important}.bub{display:none}h2.min::after{transition:none}}
 </style>
 </head>
 <body>
@@ -284,6 +346,12 @@ footer p{margin-top:8px}
 
 <main id="top">
 <section class="hero" id="hero">
+  <div class="fx" aria-hidden="true">
+    <span class="blob" style="width:230px;height:230px;background:var(--mint-l);top:-70px;left:-70px"></span>
+    <span class="blob" style="width:170px;height:170px;background:var(--lemon-l);bottom:24%;right:-40px;animation-delay:-6s"></span>
+    <span class="blob" style="width:130px;height:130px;background:var(--c100);top:30%;right:12%;animation-delay:-11s;opacity:.35"></span>
+    <span class="blob" style="width:190px;height:190px;background:var(--lav-l);bottom:30%;left:4%;animation-delay:-3s;opacity:.4"></span>
+  </div>
   <div class="wrap top">
     <h1 class="min"><span><span class="ph">小さな一歩を</span><span class="ph">大切に、</span></span><span class="l2">音楽とともに。</span></h1>
     <div class="side">
@@ -734,6 +802,60 @@ footer p{margin-top:8px}
         else { try{sessionStorage.removeItem('hs-pw')}catch(e){} msg.textContent='保存できませんでした：'+(res.msg||''); }
       }).catch(function(){ btn.disabled=false; msg.textContent='保存できませんでした。電波のよい所でもう一度押してください。'; });
   };
+})();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+/* 第6稿の動き：最初の見本と同じ。読めなくても本文は必ず見える（隠すのはGSAPが動いたときだけ・7秒の保険つき） */
+(function(){
+  "use strict";
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* シャボン玉（表紙） */
+  var fx=document.querySelector(".hero .fx");
+  if(fx && !reduce){
+    var cols=["#ffe4de","#d3ece5","#fdefcf","#e6ddf3","#d8eaf3"];
+    for(var i=0;i<14;i++){var b=document.createElement("span");b.className="bub";var sz=14+Math.random()*42;
+      b.style.cssText="width:"+sz+"px;height:"+sz+"px;left:"+(Math.random()*100)+"%;background-color:"+cols[i%5]+"55;--dx:"+(Math.random()*80-40)+"px;animation-duration:"+(11+Math.random()*10)+"s;animation-delay:"+(-Math.random()*16)+"s";
+      fx.appendChild(b);}
+  }
+  /* 見出しのマーカー（GSAPが無くても出す） */
+  var hs=[].slice.call(document.querySelectorAll("h2.min"));
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}})},{rootMargin:"0px 0px -12% 0px"});
+    hs.forEach(function(h){io.observe(h)});
+  } else hs.forEach(function(h){h.classList.add("in")});
+  if(reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  /* 読み進みバー */
+  var bar=document.createElement("div");bar.id="readbar";document.body.appendChild(bar);
+  gsap.to(bar,{scaleX:1,ease:"none",scrollTrigger:{trigger:document.documentElement,start:"top top",end:"bottom bottom",scrub:.3}});
+  /* 表紙の文字が、ぽんと出る */
+  var hero=gsap.utils.toArray(".hero h1 .ph, .hero h1 .l2, .hero .side > *");
+  gsap.from(hero,{y:26,opacity:0,scale:.96,duration:.8,ease:"back.out(1.6)",stagger:.12,clearProps:"transform,opacity"});
+  /* カード（各コース）が1枚ずつ浮かび上がる */
+  var all=[];
+  gsap.utils.toArray(".piano>.wrap, .course>.wrap").forEach(function(c){all.push(c);
+    gsap.from(c,{y:60,opacity:0,scale:.96,duration:1,ease:"power3.out",clearProps:"transform,opacity",scrollTrigger:{trigger:c,start:"top 86%",once:true}});});
+  /* そのほかの中身は、順番にふわっと */
+  [".path .wrap > *", ".extra .wrap > *", ".teacher .wrap > *", ".access .wrap > *", ".contact .wrap > *", ".path .row, .path .chart > *"].forEach(function(sel){
+    var g=gsap.utils.toArray(sel); if(!g.length) return; all=all.concat(g);
+    gsap.from(g,{y:36,opacity:0,duration:.9,ease:"power3.out",stagger:.1,clearProps:"transform,opacity",scrollTrigger:{trigger:g[0],start:"top 88%",once:true}});
+  });
+  /* 講師の写真は、ぽんと弾んで */
+  var ph=document.querySelector(".photo-slot");
+  if(ph) gsap.from(ph,{scale:.6,opacity:0,duration:.9,ease:"back.out(1.8)",clearProps:"transform,opacity",scrollTrigger:{trigger:ph,start:"top 85%",once:true}});
+  setTimeout(function(){gsap.set(all.concat(hero,[ph]).filter(Boolean),{clearProps:"transform,opacity"});},7000);
+  /* 申込みボタンがマウスに少し吸い寄せられる（パソコンのみ） */
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+    gsap.utils.toArray(".btn-felt").forEach(function(b){
+      var qx=gsap.quickTo(b,"x",{duration:.5,ease:"power3"}),qy=gsap.quickTo(b,"y",{duration:.5,ease:"power3"});
+      b.addEventListener("mousemove",function(e){var r=b.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.25);qy((e.clientY-r.top-r.height/2)*.35);});
+      b.addEventListener("mouseleave",function(){qx(0);qy(0);});
+    });
+  }
+  addEventListener("load",function(){ScrollTrigger.refresh();});
 })();
 </script>
 </body>
