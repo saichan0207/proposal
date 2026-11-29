@@ -592,7 +592,7 @@
 /* 細い線の輪もゆっくり（見本は7秒→11秒） */
 .ripple{animation-duration:11s}.ripple:nth-child(2){animation-delay:3.67s}.ripple:nth-child(3){animation-delay:7.33s}
 /* 水面のコーラルの輪を少し発光させる（11/29 社長「少し発光させてよ」） */
-#wave{filter:drop-shadow(0 0 6px rgba(252,145,150,.45)) drop-shadow(0 0 2px rgba(255,190,188,.6))}
+#wave{filter:saturate(1.25) drop-shadow(0 0 3px rgba(255,120,130,.9)) drop-shadow(0 0 12px rgba(255,110,125,.55))}
 .kbwrap{max-width:1080px;margin:26px auto 0;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:var(--shadow-l)}
 .play{padding-bottom:clamp(40px,6vw,70px)}
 .play .kbwrap{border-radius:18px}
@@ -1123,12 +1123,12 @@
     
     '  v += ripple(uv, vec2(m.x * a, m.y), 0.0, 1.45) * 1.05;',
     '  v = clamp(v, 0.0, 1.6);',
-    '  vec3 coral = vec3(0.975, 0.51, 0.52);',
+    '  vec3 coral = vec3(1.0, 0.42, 0.47);',
     '  vec3 mint  = vec3(0.42, 0.80, 0.71);',
     '  vec3 col = mix(coral, mint, smoothstep(0.45, 1.05, uv.y) * 0.24);',
     '  float guard = mix(0.42, 1.0, smoothstep(0.30, 0.62, uv.x / a));',
     '  float al = (v * 0.52 + pow(v, 2.0) * 0.24) * guard;',
-    '  gl_FragColor = vec4(col, clamp(al, 0.0, 0.46));',
+    '  gl_FragColor = vec4(col, clamp(al * 1.25, 0.0, 0.72));',
     '}'
   ].join('\n');
 
