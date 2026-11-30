@@ -689,23 +689,28 @@
   .hero-keys i.b::after{content:"";position:absolute;right:-28%;top:0;width:56%;height:58%;
     background:#3b3540;border-radius:0 0 5px 5px;z-index:1}
   @media(max-width:640px){.hero-keys i:nth-child(n+9){display:none}}
-  /* ── 11/30 ピンクの面は半透明（すりガラス風） ── */
-  header .cta{background:rgba(217,96,141,.22);color:var(--c800);box-shadow:none;
-    border:1.5px solid rgba(217,96,141,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-  header .cta:hover{color:var(--c800);box-shadow:none}
-  .btn-main{background:rgba(229,127,166,.3);color:var(--c800);box-shadow:none;
-    border:1.5px solid rgba(217,96,141,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  .btn-main:hover{box-shadow:0 10px 24px rgba(217,96,141,.18)}
-  .gs-on .btn-main::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent)}
-  .v-cta{background:rgba(217,96,141,.22)}
-  .v-cta h2,.v-cta p{color:var(--c900)}
-  .v-cta .v-note{color:var(--c800);opacity:1}
-  .v-btn{background:rgba(255,255,255,.75);color:var(--c700);border:1.5px solid rgba(217,96,141,.45)}
-  .v-btn:focus-visible{outline-color:var(--c600)}
-  .hero-keys{border-top-color:rgba(217,96,141,.35);background:rgba(255,255,255,.6)}
-  .hero-keys i.b::after{background:rgba(59,53,64,.55)}
-  .v-mint .kkeys{border-top-color:rgba(217,96,141,.4)}
-  #readbar{background:rgba(217,96,141,.45)}
+  /* ── 11/30 ボタンは半透明の立体（押すと沈む） ── */
+  header .cta,.btn-main,.btn-sub,.v-btn{position:relative;top:0;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    transition:top .12s ease,box-shadow .12s ease,filter .2s}
+  header .cta,.btn-main{color:var(--c800);
+    background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(244,175,202,.55) 48%,rgba(229,127,166,.55) 100%);
+    border:1.5px solid rgba(217,96,141,.45);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.85),inset 0 -3px 6px rgba(191,72,117,.18),
+      0 6px 0 rgba(191,72,117,.55),0 12px 22px rgba(191,72,117,.22)}
+  .btn-sub,.v-btn{color:var(--c800);
+    background:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.62) 100%);
+    border:1.5px solid rgba(217,96,141,.3);
+    box-shadow:inset 0 2px 0 #fff,inset 0 -3px 6px rgba(191,72,117,.08),
+      0 6px 0 rgba(217,96,141,.28),0 12px 22px rgba(120,60,80,.12)}
+  header .cta{box-shadow:inset 0 2px 0 rgba(255,255,255,.85),0 4px 0 rgba(191,72,117,.55),0 8px 14px rgba(191,72,117,.2)}
+  header .cta:hover,.btn-main:hover,.btn-sub:hover,.v-btn:hover{transform:none;filter:brightness(1.03);color:var(--c800)}
+  header .cta:active,.btn-main:active,.btn-sub:active,.v-btn:active{top:5px;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 1px 0 rgba(191,72,117,.55),0 3px 8px rgba(191,72,117,.18)}
+  .gs-on .btn-main::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent)}
+  .v-btn{color:var(--c700)}
+  .hero-btns{row-gap:22px}
+  @media (prefers-reduced-motion: reduce){header .cta,.btn-main,.btn-sub,.v-btn{transition:none}}
 </style>
 <script>document.documentElement.classList.remove("no-js");</script>
 </head>
