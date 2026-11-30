@@ -29,21 +29,21 @@
     /* ── 色：主役はコーラル1系統。9段階の階調を持たせる ────────────
        今までは7色を1色ずつ置いていた。色数ではなく階調が効くので、
        にぎやかさは「面積の小ささ」で出す（点で使う） */
-    --c50:#fff4f1;  --c100:#ffe4de;  --c200:#ffcabf;  --c300:#ffab99;
-    --c400:#ff8f7e;  --c500:#f4705c;  --c600:#dd5a47;  --c700:#b34638;
-    --c800:#8a352a;  --c900:#5e241d;
+    --c50:#eefaf6;  --c100:#d5f0e7;  --c200:#addfcf;  --c300:#80cbb5;
+    --c400:#4fb497;  --c500:#2f9a7f;  --c600:#23806a;  --c700:#1c6656;
+    --c800:#164f43;  --c900:#103930;
 
     /* ── 文字・地：温かいグレー9段階。青みの強い灰は冷たく見える ── */
-    --n0:#ffffff;   --n25:#fffcf8;  --n50:#fdf7f0;  --n100:#f5ede3;
+    --n0:#ffffff;   --n25:#fcfdf9;  --n50:#f8faf3;  --n100:#eef3e8;
     --n200:#e6dbcf;  --n300:#c9bcae;  --n400:#9d9083; --n500:#736961;
     --n700:#4a433d;  --n900:#2b2724;
 
     /* ── 差し色：3色まで。必ず小さく使う ───────────────── */
-    --a-mint:#5fbfa8;  --a-lemon:#f0b93f;  --a-sky:#6aa9c9;
+    --a-mint:#f08a74;  --a-lemon:#f0b93f;  --a-sky:#6aa9c9;
 
     /* 既存の名前は残す（他の場所が壊れないように） */
     --cream:var(--n50);   --cream2:var(--n100);
-    --mint:var(--a-mint); --mint-l:#d3ece5;
+    --mint:var(--a-mint); --mint-l:#fde0d8;
     --coral:var(--c400);  --coral-l:var(--c100);
     --lemon:var(--a-lemon); --lemon-l:#fdefcf;
     --lav:#9d8bc4;        --lav-l:#e6ddf3;
@@ -74,7 +74,7 @@
     --shadow-l:0 4px 10px rgba(94,36,29,.05),0 18px 40px rgba(94,36,29,.09);
     --round:14px;
   }
-  .hero h1,.sec-head h2,.r-box h2{font-family:"Zen Kaku Gothic New","Zen Maru Gothic",sans-serif}
+  .hero h1,.sec-head h2,.r-box h2{font-family:"Zen Maru Gothic",sans-serif}
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
@@ -94,7 +94,7 @@
   @media(max-width:560px){.sample-bar{font-size:10.5px;padding:8px 12px}}
 
   /* ---- ヘッダー ---- */
-  header{position:sticky;top:0;z-index:70;background:rgba(253,247,240,.97);
+  header{position:sticky;top:0;z-index:70;background:rgba(248,250,243,.97);
     backdrop-filter:blur(10px);padding:14px 6vw;display:flex;align-items:center;
     justify-content:space-between;gap:16px;transition:box-shadow .3s}
   header>*:first-child{margin-right:auto}
@@ -110,8 +110,8 @@
   header nav a:hover{color:var(--mint)}
   header .cta{background:var(--c500);color:#fff;padding:12px 24px;border-radius:10px;
     white-space:nowrap;flex:none;
-    box-shadow:0 6px 16px rgba(255,143,126,.35);transition:transform .25s,box-shadow .25s}
-  header .cta:hover{color:#fff;transform:translateY(-2px);box-shadow:0 10px 22px rgba(255,143,126,.45)}
+    box-shadow:0 6px 16px rgba(47,154,127,.35);transition:transform .25s,box-shadow .25s}
+  header .cta:hover{color:#fff;transform:translateY(-2px);box-shadow:0 10px 22px rgba(47,154,127,.45)}
   @media(max-width:820px){header nav a:not(.cta){display:none}}
   @media(max-width:560px){
     header{padding:12px 5vw}
@@ -183,8 +183,8 @@
     opacity:0;animation:fadeUp .9s 1.05s ease forwards}
   .btn{display:inline-flex;align-items:center;gap:10px;padding:18px 34px;border-radius:11px;
     font-weight:800;font-size:15.5px;text-decoration:none;transition:transform .28s cubic-bezier(.22,1.3,.36,1),box-shadow .28s}
-  .btn-main{background:var(--coral);color:#fff;box-shadow:0 10px 26px rgba(255,143,126,.4)}
-  .btn-main:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(255,143,126,.5)}
+  .btn-main{background:var(--coral);color:#fff;box-shadow:0 10px 26px rgba(47,154,127,.4)}
+  .btn-main:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(47,154,127,.5)}
   .btn-sub{background:var(--white);color:var(--ink);box-shadow:var(--shadow)}
   .btn-sub:hover{transform:translateY(-4px);box-shadow:var(--shadow-l)}
   .btn .arw{transition:transform .28s}
@@ -253,7 +253,7 @@
   .nb{max-width:780px;margin:0 auto;background:#fff;border-radius:4px 4px 18px 4px;padding:18px clamp(20px,5vw,56px);
     box-shadow:0 1px 0 #efe4da,0 22px 40px -30px rgba(94,36,29,.45);position:relative;
 }
-  .nb::before{content:"";position:absolute;left:clamp(10px,3vw,30px);top:0;bottom:0;width:2px;background:rgba(255,143,126,.35)}
+  .nb::before{content:"";position:absolute;left:clamp(10px,3vw,30px);top:0;bottom:0;width:2px;background:rgba(47,154,127,.35)}
   .nb-row{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:26px 0;align-items:start}
   .nb-row+.nb-row{border-top:1.5px dashed #ead8cc}
   .nb .nt{width:34px;height:48px;margin-top:-4px}
@@ -288,9 +288,9 @@
   /* ===== 第4版（11/26 社長「安っぽい」）：白い箱をやめ、一面の色と大きな文字で組む ===== */
   .v-sec{padding:clamp(80px,11vw,140px) 6vw}
   .v-white{background:#fff} .v-cream{background:var(--n50)}
-  .v-mint{background:#dcf1ea} .v-coral{background:#ffe6df}
+  .v-mint{background:#fdf1d8} .v-coral{background:#dff2ea}
   .v-in{max-width:1080px;margin:0 auto}
-  .v-h{word-break:keep-all;font-family:"Zen Kaku Gothic New","Zen Maru Gothic",sans-serif;font-size:clamp(1.85rem,3.6vw,2.75rem);
+  .v-h{word-break:keep-all;font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(1.85rem,3.6vw,2.75rem);
     font-weight:700;line-height:1.3;color:var(--ink-d);letter-spacing:.01em}
   .v-head{margin-bottom:clamp(40px,6vw,64px);max-width:40em}
   .v-head p{margin-top:16px;font-size:17px;color:var(--n700)}
@@ -362,7 +362,7 @@
   .v-info dt{font-weight:700;color:var(--n500);font-size:15px;padding-top:3px}
   /* 申し込み */
   .v-cta{background:var(--c500);text-align:left}
-  .v-cta h2{font-family:"Zen Kaku Gothic New","Zen Maru Gothic",sans-serif;color:#fff;
+  .v-cta h2{font-family:"Zen Maru Gothic",sans-serif;color:#fff;
     font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.25;font-weight:700}
   .v-cta p{color:#fff;opacity:.92;margin-top:20px;font-size:17px}
   .v-btn{display:inline-block;margin-top:36px;background:#fff;color:var(--c700);font-weight:700;font-size:17px;
@@ -428,7 +428,7 @@
   /* ① 水玉：うっすら全体に */
   .dots{position:relative}
   .dots::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
-    background-image:radial-gradient(circle, rgba(255,143,126,.10) 2.2px, transparent 2.4px);
+    background-image:radial-gradient(circle, rgba(47,154,127,.10) 2.2px, transparent 2.4px);
     background-size:30px 30px;background-position:0 0}
   .dots.warm::before{background-image:radial-gradient(circle, rgba(94,36,29,.055) 2.2px, transparent 2.4px)}
   .dots > *{position:relative;z-index:1}
@@ -533,7 +533,7 @@
   .pr.rec{background:linear-gradient(160deg,var(--coral-l),var(--lemon-l));position:relative}
   .pr.rec::after{content:"いちばん人気";position:absolute;top:-13px;left:50%;transform:translateX(-50%);
     background:var(--coral);color:#fff;font-size:11.5px;font-weight:800;padding:5px 16px;border-radius:999px;
-    white-space:nowrap;box-shadow:0 5px 14px rgba(255,143,126,.4)}
+    white-space:nowrap;box-shadow:0 5px 14px rgba(47,154,127,.4)}
   .pr h3{font-size:17px;font-weight:800;color:var(--ink-d)}
   .pr .yen{font-size:var(--t-1);font-weight:700;color:var(--c600);margin:12px 0 2px;line-height:1}
   .pr .yen small{font-size:14px;color:var(--sub);font-weight:700}
@@ -642,11 +642,11 @@
     background:var(--coral);pointer-events:none;z-index:9999;
     transform:translate(-50%,-50%);opacity:.85}
   .cur-r{position:fixed;top:0;left:0;width:32px;height:32px;border-radius:50%;
-    border:1.5px solid rgba(255,143,126,.45);pointer-events:none;z-index:9998;
+    border:1.5px solid rgba(47,154,127,.45);pointer-events:none;z-index:9998;
     transform:translate(-50%,-50%);
     transition:width .45s cubic-bezier(.22,1,.36,1),height .45s cubic-bezier(.22,1,.36,1),
       background .45s ease,border-color .45s ease}
-  .cur-r.on{width:60px;height:60px;background:rgba(255,143,126,.10);border-color:rgba(255,143,126,.7)}
+  .cur-r.on{width:60px;height:60px;background:rgba(47,154,127,.10);border-color:rgba(47,154,127,.7)}
   @media (hover:none),(max-width:820px){.cur,.cur-r{display:none}}
 
   #ld{position:fixed;inset:0;z-index:9990;background:var(--cream);
@@ -672,6 +672,23 @@
     .cur,.cur-r{display:none}
   }
   /* ═══ 追加ここまで ═══ */
+  /* ── 11/30 表紙を真ん中そろえに（渡部様のページは左寄せ） ── */
+  .hero{padding-bottom:clamp(150px,17vw,190px)}
+  .hero-in{text-align:center}
+  .hero-in .lead,.hero-in p{margin-left:auto;margin-right:auto}
+  .hero .lead{margin-left:auto;margin-right:auto}
+  .hero-btns{justify-content:center}
+  .eyebrow{border-bottom:0;padding-bottom:0}
+  .ripples{top:42%}
+  .hero h1{font-weight:700;letter-spacing:.04em}
+  .btn{border-radius:999px}
+  header .cta{border-radius:999px}
+  .hero-keys{position:absolute;left:0;right:0;bottom:0;height:clamp(64px,8vw,96px);z-index:2;
+    display:flex;border-top:5px solid var(--c500);background:#fff}
+  .hero-keys i{flex:1;border-right:1.5px solid var(--n100);position:relative}
+  .hero-keys i.b::after{content:"";position:absolute;right:-28%;top:0;width:56%;height:58%;
+    background:#2e3b37;border-radius:0 0 5px 5px;z-index:1}
+  @media(max-width:640px){.hero-keys i:nth-child(n+9){display:none}}
 </style>
 <script>document.documentElement.classList.remove("no-js");</script>
 </head>
@@ -759,8 +776,8 @@
       <a href="#flow" class="btn btn-sub">レッスンを見てみる</a>
     </div>
   </div>
+  <div class="hero-keys" aria-hidden="true"><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i></div>
 </div>
-
 <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
   <path fill="#ffffff" d="M0,42 C240,90 480,0 720,26 C960,52 1200,90 1440,54 L1440,90 L0,90 Z"/>
 </svg>
@@ -904,7 +921,7 @@
   /* --- シャボン玉 --- */
   if(!reduce){
     var wrap = document.getElementById("bubbles");
-    var cols = ["rgba(127,212,193,.55)","rgba(255,143,126,.45)","rgba(255,212,102,.5)","rgba(184,164,221,.45)","rgba(142,202,230,.5)"];
+    var cols = ["rgba(127,212,193,.55)","rgba(47,154,127,.45)","rgba(255,212,102,.5)","rgba(184,164,221,.45)","rgba(142,202,230,.5)"];
     for(var b=0;b<14;b++){
       var d = document.createElement("div");
       var size = 16 + Math.random()*54;
@@ -1075,7 +1092,7 @@
     
     '  v += ripple(uv, vec2(m.x * a, m.y), 0.0, 1.45) * 1.05 * (1.0 - q);',
     '  v = clamp(v, 0.0, 1.6);',
-    '  vec3 coral = vec3(0.98, 0.52, 0.44);',
+    '  vec3 coral = vec3(0.27, 0.66, 0.55);',
     '  vec3 mint  = vec3(0.42, 0.80, 0.71);',
     '  vec3 col = mix(coral, mint, smoothstep(0.45, 1.05, uv.y) * 0.24);',
     '  float guard = mix(0.42, 1.0, smoothstep(0.30, 0.62, uv.x / a));',
