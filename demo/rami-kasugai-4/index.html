@@ -689,6 +689,23 @@
   .hero-keys i.b::after{content:"";position:absolute;right:-28%;top:0;width:56%;height:58%;
     background:#3b3540;border-radius:0 0 5px 5px;z-index:1}
   @media(max-width:640px){.hero-keys i:nth-child(n+9){display:none}}
+  /* ── 11/30 ピンクの面は半透明（すりガラス風） ── */
+  header .cta{background:rgba(217,96,141,.22);color:var(--c800);box-shadow:none;
+    border:1.5px solid rgba(217,96,141,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  header .cta:hover{color:var(--c800);box-shadow:none}
+  .btn-main{background:rgba(229,127,166,.3);color:var(--c800);box-shadow:none;
+    border:1.5px solid rgba(217,96,141,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .btn-main:hover{box-shadow:0 10px 24px rgba(217,96,141,.18)}
+  .gs-on .btn-main::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent)}
+  .v-cta{background:rgba(217,96,141,.22)}
+  .v-cta h2,.v-cta p{color:var(--c900)}
+  .v-cta .v-note{color:var(--c800);opacity:1}
+  .v-btn{background:rgba(255,255,255,.75);color:var(--c700);border:1.5px solid rgba(217,96,141,.45)}
+  .v-btn:focus-visible{outline-color:var(--c600)}
+  .hero-keys{border-top-color:rgba(217,96,141,.35);background:rgba(255,255,255,.6)}
+  .hero-keys i.b::after{background:rgba(59,53,64,.55)}
+  .v-mint .kkeys{border-top-color:rgba(217,96,141,.4)}
+  #readbar{background:rgba(217,96,141,.45)}
 </style>
 <script>document.documentElement.classList.remove("no-js");</script>
 </head>
