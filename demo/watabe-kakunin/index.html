@@ -613,6 +613,14 @@
 .v-list{max-width:760px;margin:0 auto;display:grid;gap:22px}
 .v-card{margin:0;background:var(--white);border-radius:var(--round);padding:clamp(26px,4vw,42px);box-shadow:var(--shadow)}
 .v-card blockquote{margin:0}
+/* 生徒さんの声（12/2 渡部様）：PCは写真と問答を横並び、スマホは縦 */
+.v-card.v-kid .v-photo{aspect-ratio:1/1}
+.v-qa dl{margin:0}
+.v-qa dt{font-size:14px;font-weight:800;color:var(--c600);margin-top:18px}
+.v-qa dt:first-child{margin-top:0}
+.v-qa dt::before{content:"♪ "}
+.v-qa dd{margin:6px 0 0;font-size:15.5px;line-height:1.9;color:var(--n700)}
+@media(min-width:760px){.v-kid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:34px;align-items:center}.v-kid .v-photo{margin:0}}
 .v-card .v-photo{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:calc(var(--round) - 6px);margin:0 0 24px}  /* 12/2 渡部様：3年生・5年生の生徒さんの写真 */
 .v-card blockquote p{font-size:15.5px;line-height:2;color:var(--n700)}
 .v-card blockquote p + p{margin-top:12px}
@@ -925,7 +933,7 @@
   <div class="inner">
     <div class="sec-head rv">
       <span class="en">VOICE</span>
-      <h2>保護者さまの声</h2>
+      <h2>保護者さま・生徒さんの声</h2>
     </div>
     <div class="v-list">
       <figure class="v-card rv">
@@ -936,6 +944,21 @@
           <p>少しずつの歩みですが、楽しんでピアノを長く続けてもらいたいなと思っているので、これからも渡部先生にご指導いただきたいと思っています。</p>
         </blockquote>
         <figcaption>小学3年生・小学5年生の保護者さま</figcaption>
+      </figure>
+      <!-- 12/2 19:05 渡部様より：生徒さんの声＋発表会の写真（客席はぼかし済み） -->
+      <figure class="v-card v-kid rv">
+        <img class="v-photo" src="happyokai2.jpg" alt="発表会でピアノを弾く生徒さん" width="656" height="656" loading="lazy">
+        <div class="v-qa">
+          <dl>
+            <dt>ピアノを習って嬉しいことは？</dt>
+            <dd>音符が少しずつ読めるようになったことや、リズム感がついたこと！</dd>
+            <dt>今まで弾いた中で好きな曲は？</dt>
+            <dd>「ヘンゼルとグレーテル」と「あひるのさんぽ」です！</dd>
+            <dt>これから弾いてみたい曲は？</dt>
+            <dd>むずかしい曲！</dd>
+          </dl>
+          <figcaption>生徒さんの声</figcaption>
+        </div>
       </figure>
     </div>
   </div>
