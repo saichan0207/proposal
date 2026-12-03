@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1D1C1A">
+<title>佳朋書道教室｜ホームページ案（見本）</title>
+<meta name="description" content="佳朋書道教室のホームページデザイン案です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<!--
+  書道教室の型 shodo_v1（2026-12-03）
+  作る前に決めた4つ（研究/AIっぽさ点検表.md）
+   お手本：書の作品展。白い紙・墨・朱の落款。クリーム地＋深緑ボタンの初期値は使わない
+   色：墨 #1D1C1A／紙 #FFFFFF／半紙の影 #EFEEEB／朱 #B8322A（--shu は教室ごとに実際の色へ差し替えてよい）
+   文字：大見出しと「永」だけ筆文字（Yuji Syuku）＝書の教室だから。本文は Zen Kaku Gothic New（読みやすさ）
+   並べ方：最初の画面＝掛け軸のような縦書きの見出し＋半紙の「永」。読む人が最初にすべきことは「体験を申し込む」
+-->
+<style>
+:root{
+  --sumi:#1D1C1A;--sumi2:#4A4743;--usu:#77736D;
+  --paper:#FFFFFF;--hanshi:#EFEEEB;--rule:#D9D6D0;
+  --shu:#B8322A;--shu-d:#952620;
+  --fude:"Yuji Syuku",serif;
+  --sans:"Zen Kaku Gothic New",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--sumi);font-family:var(--sans);font-size:16px;line-height:1.9;letter-spacing:.03em;-webkit-text-size-adjust:100%}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:clamp(18px,5vw,40px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}
+.sample-bar{background:var(--sumi);color:#fff;font-size:12px;line-height:1.6;padding:8px clamp(14px,4vw,32px)}
+.sample-bar b{color:#F1C9C4}
+
+/* 上の帯 */
+.band{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--sumi)}
+.band .wrap{display:flex;align-items:center;gap:18px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;text-decoration:none;letter-spacing:.06em;min-width:0}
+.brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seal{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;background:var(--shu);color:#fff;font-family:var(--fude);font-size:19px;line-height:1;border-radius:3px}
+.band nav{margin-left:auto;display:flex;align-items:center;gap:22px}
+.band nav .nl{font-size:14px;text-decoration:none;color:var(--sumi2)}
+.band nav .nl:hover{color:var(--shu)}
+.tk{background:var(--shu);color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:9px 16px;border-radius:2px}
+.tk:hover{background:var(--shu-d)}
+@media (max-width:760px){.band nav .nl{display:none}.brand{font-size:min(15px,3.6vw);letter-spacing:.02em}.tk{font-size:12.5px;padding:8px 11px;white-space:nowrap}}
+
+/* 最初の画面：縦書きの見出し＋半紙の「永」 */
+.hero{padding:clamp(34px,6vw,72px) 0 clamp(40px,6vw,80px);border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:start}
+.scroll{display:flex;flex-direction:row-reverse;gap:clamp(18px,3vw,34px);align-items:flex-start}
+.hero h1{margin:0;writing-mode:vertical-rl;font-family:var(--fude);font-weight:400;font-size:clamp(34px,3.8vw,46px);line-height:1.5;letter-spacing:.1em;color:var(--sumi);flex:none;max-height:13.5em}
+.hero h1 .nb{display:block}
+.hero h1 .nb+.nb{margin-right:.1em}
+.hanshi{flex:1;min-width:0;position:relative;background:var(--paper);aspect-ratio:3/4;max-width:340px;border:1px solid var(--rule);box-shadow:0 1px 0 var(--rule),6px 8px 0 var(--hanshi)}
+.hanshi::before{content:"";position:absolute;inset:8% 50% 8% auto;border-right:1px dashed #E3E0DA}
+.hanshi::after{content:"";position:absolute;inset:50% 8% auto 8%;border-top:1px dashed #E3E0DA}
+.hanshi{container-type:inline-size}
+.hanshi .ei{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fude);font-size:150px;font-size:64cqw;line-height:1;color:var(--sumi);z-index:1}  /* 12/3 PCで紙からはみ出したので、紙の幅に合わせる */
+.hanshi .rakkan{position:absolute;left:10%;bottom:7%;z-index:2;width:30px;height:30px;border:2px solid var(--shu);color:var(--shu);display:grid;place-items:center;font-family:var(--fude);font-size:16px;line-height:1;transform:rotate(-3deg)}
+@media (prefers-reduced-motion:no-preference){
+  .hanshi .ei{animation:sumi 1.6s cubic-bezier(.6,0,.3,1) .2s both}
+  @keyframes sumi{from{clip-path:inset(0 0 100% 0);opacity:.3}to{clip-path:inset(0 0 0 0);opacity:1}}
+}
+.ei-cap{margin:22px 0 0;font-size:12.5px;line-height:1.7;color:var(--usu);max-width:340px}
+.ei-cap b{color:var(--sumi);font-weight:700}
+.lead{margin:0 0 22px;font-size:16px;line-height:2}
+.facts{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--sumi);border-bottom:1px solid var(--rule)}
+.facts li{padding:12px 10px 12px 0;font-size:12.5px;line-height:1.5;color:var(--sumi2)}
+.facts li+li{padding-left:12px;border-left:1px solid var(--rule)}
+.facts b{display:block;font-size:24px;font-weight:700;color:var(--sumi);letter-spacing:.02em;line-height:1.3}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--shu);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:16px 24px;border-radius:2px}
+.btn:hover{background:var(--shu-d)}
+.btn svg{width:18px;height:18px}
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr}
+  .scroll{justify-content:flex-end}
+  .hero h1{font-size:clamp(30px,8.4vw,40px)}
+  .hanshi{max-width:none}
+  .ei-cap{max-width:none}
+}
+
+/* 見出し・共通 */
+.sec{padding:clamp(56px,8vw,100px) 0;border-bottom:1px solid var(--rule)}
+.h2{margin:0 0 14px;font-size:clamp(24px,3.2vw,32px);font-weight:700;line-height:1.5;letter-spacing:.08em}
+.h2::before{content:"";display:block;width:26px;height:3px;background:var(--shu);margin-bottom:18px}
+.sec-lead{margin:0 0 36px;color:var(--sumi2);max-width:40em}
+
+/* 進み方：漢数字の段 */
+.steps-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--sumi)}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.step .no{font-family:var(--fude);font-size:34px;line-height:1.1;color:var(--shu);text-align:center}
+.step .no small{display:block;font-family:var(--sans);font-size:11px;color:var(--usu);letter-spacing:.1em;margin-top:6px}
+.step h3{margin:0 0 4px;font-size:18px;letter-spacing:.06em}
+.step p{margin:0;font-size:15px;color:var(--sumi2)}
+.steps-note{font-size:12.5px;color:var(--usu);margin:14px 0 0}
+@media (max-width:820px){.steps-grid{grid-template-columns:1fr}}
+
+/* はじめての方へ */
+.xfer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,56px);border-top:1px solid var(--sumi)}
+.xrow{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.xrow .mark{width:36px;height:36px;border:1.5px solid var(--shu);color:var(--shu);display:grid;place-items:center;font-family:var(--fude);font-size:19px;line-height:1;border-radius:2px}
+.xrow h3{margin:0 0 4px;font-size:17px;letter-spacing:.05em}
+.xrow p{margin:0;font-size:15px;color:var(--sumi2)}
+@media (max-width:700px){.xfer{grid-template-columns:1fr}}
+
+/* 時間割と月謝 */
+#time{background:var(--hanshi)}
+.tt-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,56px)}
+.tbl-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--sumi);padding-bottom:8px;margin-bottom:4px}
+.tbl-h h3{margin:0;font-size:17px;letter-spacing:.06em}
+.tbl-h small{font-size:11.5px;color:var(--usu)}
+table{width:100%;border-collapse:collapse}
+.tt th,.tt td{font-size:13px;text-align:center;padding:9px 2px;border-bottom:1px solid var(--rule);font-weight:500}
+.tt thead th{font-size:12px;color:var(--usu)}
+.tt tbody th{font-size:18px;font-weight:700;width:40px}
+.tt td span{display:block;line-height:1.5;color:var(--sumi2)}
+.tt .sat span{color:var(--shu)}
+.tt.real th{font-size:14px;font-weight:700;text-align:left;width:auto;padding:13px 12px 13px 0;white-space:nowrap}
+.tt.real td{text-align:left;font-size:14.5px;padding:13px 0;color:var(--sumi2)}
+.fare th{text-align:left;font-weight:500;font-size:14.5px;padding:15px 8px 15px 0;border-bottom:1px solid var(--rule)}
+.fare td{text-align:right;font-size:24px;font-weight:700;white-space:nowrap;border-bottom:1px solid var(--rule)}
+.fare td small{font-size:12px;font-weight:500;margin-left:2px}
+.tbl-note{font-size:12.5px;color:var(--usu);margin:12px 0 0;line-height:1.8}
+@media (max-width:820px){.tt-grid{grid-template-columns:1fr}}
+
+/* ごあいさつ */
+.greet{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px)}
+.quote{font-family:var(--fude);font-size:clamp(22px,2.6vw,28px);line-height:1.8;margin:0 0 22px}
+.who{margin:0;font-weight:700;font-size:16px;border-top:1px solid var(--sumi);padding-top:14px}
+.who small{display:block;font-weight:400;font-size:13px;color:var(--usu)}
+.who .ph{background:#F6E3E1;padding:2px 8px;font-size:14px}
+.greet .body p{margin:0 0 14px;color:var(--sumi2)}
+@media (max-width:820px){.greet{grid-template-columns:1fr}}
+
+/* アクセス */
+.access{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,48px)}
+.place{display:flex;align-items:center;gap:16px;border:1px solid var(--sumi);padding:18px 20px;margin-bottom:22px}
+.place .pin{flex:none;width:40px;height:40px;background:var(--sumi);display:grid;place-items:center}
+.place .pin svg{width:22px;height:22px}
+.place b{display:block;font-size:22px;letter-spacing:.06em;line-height:1.4}
+.place span{font-size:13px;color:var(--usu)}
+.adl{display:grid;grid-template-columns:auto 1fr;margin:0;border-top:1px solid var(--sumi)}
+.adl dt,.adl dd{margin:0;padding:13px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.adl dt{color:var(--usu);padding-right:20px}
+.map{min-height:300px;background:var(--hanshi);border:1px solid var(--rule)}
+.map iframe{width:100%;height:100%;min-height:300px;border:0;filter:grayscale(.4)}
+@media (max-width:820px){.access{grid-template-columns:1fr}}
+
+/* 体験へ */
+.visit-sec{background:var(--sumi);color:#fff;padding:clamp(56px,8vw,96px) 0}
+.visit-sec .h2::before{background:var(--shu)}
+.visit-sec .sec-lead{color:#D8D5D0}
+.how{list-style:none;margin:0 0 30px;padding:0;border-top:1px solid #5A5752;max-width:620px}
+.how li{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid #5A5752;font-size:15px}
+.how b{color:#F1C9C4;font-weight:700}
+.note{font-size:12px;color:#BDB9B3;margin:14px 0 0}
+
+.fab{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--rule);transform:translateY(110%);transition:transform .3s}
+.fab.show{transform:none}
+.fab .btn-cta{display:block;text-align:center;background:var(--shu);color:#fff;font-weight:700;text-decoration:none;padding:13px;border-radius:2px}
+@media (min-width:821px){.fab{display:none}}
+
+footer{padding:34px 0 90px;font-size:13px;color:var(--usu)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:var(--sumi);font-size:15px}
+footer p{margin:4px 0 0}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--shu);outline-offset:3px}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">本文へ移動</a>
+<div class="sample-bar"><b>これは見本ページ（限定版）です</b>｜佳朋書道教室 様の公式サイトではありません。<b>Web制作 ゆたか</b> がご提案用にお作りしたもので、先生のご紹介は仮の内容です</div>
+
+<header class="band">
+  <div class="wrap">
+    <a class="brand" href="#top" translate="no"><span class="seal" aria-hidden="true">佳</span><span>佳朋書道教室</span></a>
+    <nav aria-label="ページ内">
+      <a class="nl" href="#route">お稽古の進み方</a>
+      <a class="nl" href="#time">時間割と月謝</a>
+      <a class="nl" href="#access">アクセス</a>
+      <a class="tk" href="#visit">体験を申し込む</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="scroll">
+        <h1><span class="nb">丁寧で、</span><span class="nb">読みやすい字を。</span></h1>
+        <div class="hanshi" role="img" aria-label="半紙に書いた「永」の字">
+          <span class="ei" aria-hidden="true">永</span>
+          <span class="rakkan" aria-hidden="true">佳</span>
+        </div>
+      </div>
+      <p class="ei-cap"><b>永字八法</b>　書の基本となる8つの筆づかい（とめ・はね・はらいなど）が、「永」の一字に入っていると言われます。</p>
+    </div>
+    <div>
+      <p class="lead">佳朋書道教室は、東京都府中市の集会所で開いている書道教室です。年中さんから中学生まで、毛筆と硬筆のお稽古で「書くこと」の基礎を固め、丁寧で読みやすい字を書けるよう指導しています。</p>
+      <ul class="facts"><li><b>2</b>か月の基礎練習期間</li><li><b>年中</b>さんから</li><li><b>5,500</b>円のお稽古代</li></ul>
+      <a class="btn" href="#visit">体験を申し込む<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="route">
+  <div class="wrap steps-grid">
+    <div>
+      <h2 class="h2">一画ずつ、<br>ていねいに。</h2>
+      <p class="sec-lead">目的やご都合に合わせて、お稽古の進め方を一緒に決めていきます。</p>
+    </div>
+    <div>
+      <ol class="steps"><li class="step"><span class="no">一<small>体験</small></span><div><h3>体験のお稽古</h3><p>まずは教室の雰囲気を見にきてください。</p></div></li><li class="step"><span class="no">二<small>はじめ</small></span><div><h3>姿勢と筆の持ち方</h3><p>座り方、筆の持ち方、墨の含ませ方から始めます。</p></div></li><li class="step"><span class="no">三<small>基本</small></span><div><h3>基本の点画</h3><p>とめ・はね・はらい。字の形を作る土台を、一画ずつ身につけます。</p></div></li><li class="step"><span class="no">四<small>課題</small></span><div><h3>お手本を書く</h3><p>お手本をよく見て、字の形と筆の運びを学びます。</p></div></li><li class="step"><span class="no">五<small>その先</small></span><div><h3>その先へ</h3><p>学校の書き初めや、長く続ける楽しみへ。</p></div></li></ol>
+      <p class="steps-note">※進み方は一例です。実際のお稽古の内容に合わせて差し替えます。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <h2 class="h2">はじめての方へ</h2>
+    <p class="sec-lead">はじめての方から、よくいただくご質問にお答えします。</p>
+    <div class="xfer"><div class="xrow"><span class="mark" aria-hidden="true">初</span><div><h3>はじめての方も</h3><p>最低2か月の基礎練習期間があるので、安心して始められます。</p></div></div><div class="xrow"><span class="mark" aria-hidden="true">筆</span><div><h3>毛筆と硬筆</h3><p>1週目は毛筆の練習、2週目は硬筆、3週目は毛筆の清書。</p></div></div><div class="xrow"><span class="mark" aria-hidden="true">段</span><div><h3>昇級・昇段</h3><p>毎月の課題で、昇級・昇段を目指します。</p></div></div><div class="xrow"><span class="mark" aria-hidden="true">駅</span><div><h3>武蔵野台駅から13分</h3><p>京王線武蔵野台駅南口から徒歩13分、飛田給駅から徒歩18分。</p></div></div></div>
+  </div>
+</section>
+
+<section class="sec" id="time">
+  <div class="wrap">
+    <h2 class="h2">お稽古の時間とお月謝</h2>
+    <p class="sec-lead">空いている時間帯は、体験の際にご相談ください。</p>
+    <div class="tt-grid">
+      <div>
+        <div class="tbl-h"><h3>お稽古の時間</h3><small>教室のブログに載っている時間です</small></div>
+        <table class="tt real"><tr><th scope="row">幼児〜小学2年生</th><td>1回 50分程度</td></tr><tr><th scope="row">小学3年生以上</th><td>1回 60分程度</td></tr></table>
+        <p class="tbl-note"></p>
+      </div>
+      <div>
+        <div class="tbl-h"><h3>お月謝</h3><small>教室のブログに載っている金額です</small></div>
+        <table class="fare"><tr><th scope="row">お稽古代（小・中学生）毎月</th><td>5,500<small>円</small></td></tr><tr><th scope="row">入会金（大筆・小筆・保管ファイル込み）</th><td>5,000<small>円</small></td></tr></table>
+        <p class="tbl-note">お稽古代には半紙・墨・硬筆用紙代を含みます。半年に1度、課題誌の代金（小学生3,300円・中学生3,600円／6か月分）をお願いしています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="teacher">
+  <div class="wrap greet">
+    <div>
+      <h2 class="h2">ごあいさつ</h2>
+      <p class="quote">書道を通じて、<br>文字を楽しむ。</p>
+      <p class="who"><span>岡田 佳朋</span><small>佳朋書道教室</small></p>
+    </div>
+    <div class="body"><p>幼児から、自分の時間を大切にされる大人の方まで、幅広く指導しています。書道を通じて心を落ち着かせ、自分自身と向き合い、文字を楽しむことを大切にしています。</p><p>（上の一言は見本です。先生ご自身の言葉に差し替えます。）</p></div>
+  </div>
+</section>
+
+<section class="sec" id="access">
+  <div class="wrap">
+    <h2 class="h2">教室の場所</h2>
+    <div class="access">
+      <div>
+        <div class="place">
+          <span class="pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11.5A7 7 0 0 1 19 9.5C19 14.7 12 21 12 21z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="9.5" r="2.4" fill="#fff"/></svg></span>
+          <div><b>武蔵野台</b><span>東京都府中市</span></div>
+        </div>
+        <dl class="adl"><dt>場所</dt><dd>府中市の集会所</dd><dt>駅</dt><dd>京王線武蔵野台駅南口から徒歩13分</dd></dl>
+      </div>
+      <div class="map"><iframe title="佳朋書道教室の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%E6%AD%A6%E8%94%B5%E9%87%8E%E5%8F%B0%E9%A7%85%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%B8%AD%E5%B8%82&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit-sec" id="visit">
+  <div class="wrap">
+    <h2 class="h2">まずは一度、<br>体験のお稽古へ。</h2>
+    <p class="sec-lead">見学・体験は随時承っています。見学にお越しいただいても、ご入会を無理にお勧めすることはありません。</p>
+    <ul class="how"><li><b>場所</b><span>府中市（武蔵野台駅から徒歩13分）</span></li><li><b>体験</b><span>見学・体験は随時</span></li></ul>
+    <a class="btn" href="#visit" aria-describedby="ctaNote">メールで体験を申し込む<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></a>
+    <p class="note" id="ctaNote">※このボタンは見本です。実際のページでは、そのままお申し込みいただけます。</p>
+  </div>
+</section>
+</main>
+
+<div class="fab" id="fab"><a class="btn-cta" href="#visit">体験を申し込む</a></div>
+
+<footer>
+  <div class="wrap">
+    <div><b>佳朋書道教室</b><p>東京都府中市</p></div>
+    <p>このページは Web制作 ゆたか がご提案用にお作りした見本です</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var fab=document.getElementById('fab'),hero=document.querySelector('.hero'),visit=document.getElementById('visit');
+  function on(){var vh=window.innerHeight;fab.classList.toggle('show',hero.getBoundingClientRect().bottom<0&&visit.getBoundingClientRect().top>vh)}
+  var tk=false;function req(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;on()})}}
+  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);on();
+})();
+</script>
+</body>
+</html>
