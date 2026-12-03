@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1B1A18">
+<title>いろ葉書道教室｜ホームページ案（見本）</title>
+<meta name="description" content="いろ葉書道教室のホームページデザイン案です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700&family=Yuji+Boku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<!--
+  書道教室の型 shodo_v2（2026-12-03 社長「安っぽい」→ 作り直し。v1は残す）
+  v1が安っぽく見えた理由：白地＋細線だけで書類のよう／太ゴシック＋赤い棒の見出し＝会社のページ／影付きカードの小さな「永」＝素材集／赤い角ボタン・数字3つの帯
+  v2のお手本：書の展覧会の図録
+   色：生成りの紙 #F3F0E8（繊維の地紋つき）／墨 #1B1A18／朱 #A8302A は落款の印だけ
+   文字：見出しは明朝（Shippori Mincho B1）／「永」だけ筆文字（Yuji Boku）に墨のにじみをかける／本文は Zen Kaku Gothic New
+   並べ方：最初の画面＝紙いっぱいの「永」と落款、縦書きの見出し。ボタンは墨色で控えめに
+-->
+<style>
+:root{
+  --sumi:#1B1A18;--sumi2:#45423D;--usu:#7A746A;
+  --paper:#F3F0E8;--paper2:#EAE5DA;--rule:#D3CCBE;--rule2:#B8AF9F;
+  --shu:#A8302A;
+  --fude:"Yuji Boku",serif;
+  --min:"Shippori Mincho B1","Hiragino Mincho ProN",serif;
+  --sans:"Zen Kaku Gothic New",system-ui,sans-serif;
+  --washi:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .37  0 0 0 0 .28  0 0 0 .075 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .35  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background-color:var(--paper);background-image:var(--washi);color:var(--sumi);font-family:var(--sans);font-size:16px;line-height:2;letter-spacing:.04em;-webkit-text-size-adjust:100%;font-feature-settings:"palt" 0}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:clamp(20px,5vw,44px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}
+.sample-bar{background:var(--sumi);color:#E9E4D9;font-size:12px;line-height:1.6;padding:8px clamp(14px,4vw,32px)}
+.sample-bar b{color:#fff}
+
+/* 上の帯 */
+.band{position:sticky;top:0;z-index:20;background:rgba(243,240,232,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.band .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--min);font-weight:600;font-size:18px;text-decoration:none;letter-spacing:.14em;min-width:0}
+.brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seal{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;background:var(--shu);color:#F6EEE6;font-family:var(--fude);font-size:18px;line-height:1;border-radius:2px;box-shadow:inset 0 0 0 2px var(--shu),inset 0 0 0 3px rgba(246,238,230,.55)}
+.band nav{margin-left:auto;display:flex;align-items:center;gap:26px}
+.band nav .nl{font-size:13.5px;text-decoration:none;color:var(--sumi2);letter-spacing:.1em}
+.band nav .nl:hover{color:var(--sumi);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.tk{font-family:var(--min);font-weight:600;color:var(--sumi);text-decoration:none;font-size:14px;letter-spacing:.12em;padding:8px 16px;border:1px solid var(--sumi)}
+.tk:hover{background:var(--sumi);color:var(--paper)}
+@media (max-width:760px){.band nav .nl{display:none}.brand{font-size:min(16px,3.9vw);letter-spacing:.08em}.tk{font-size:12.5px;padding:7px 11px;letter-spacing:.06em;white-space:nowrap}}
+
+/* 最初の画面：紙いっぱいの「永」＋縦書きの見出し */
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(48px,7vw,96px);border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) auto minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:stretch}
+.ei-wrap{position:relative;min-width:0}
+.ei{width:100%;height:auto;aspect-ratio:1/1.08;overflow:visible;color:var(--sumi)}
+.ei text{font-family:var(--fude);fill:currentColor}
+.rakkan{position:absolute;right:4%;bottom:6%;display:flex;align-items:flex-end;gap:10px}
+.rakkan .in{width:34px;height:34px;background:var(--shu);color:#F6EEE6;display:grid;place-items:center;font-family:var(--fude);font-size:21px;line-height:1;border-radius:2px;transform:rotate(-2deg);box-shadow:inset 0 0 0 2px var(--shu),inset 0 0 0 3.5px rgba(246,238,230,.5);filter:url(#hanga)}
+.rakkan .sig{writing-mode:vertical-rl;font-family:var(--min);font-size:13px;letter-spacing:.3em;color:var(--sumi2);line-height:1}
+.hero h1{margin:0;writing-mode:vertical-rl;font-family:var(--min);font-weight:600;font-size:clamp(30px,3.4vw,44px);line-height:1.7;letter-spacing:.18em;color:var(--sumi);max-height:12em;padding-top:.3em}
+.hero h1 .nb{display:block}
+.hero h1 .nb+.nb{margin-right:.15em;padding-top:1.4em}
+.hero-txt{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:6%}
+@media (prefers-reduced-motion:no-preference){
+  .ei text{animation:sumi 2.2s cubic-bezier(.3,.6,.2,1) .15s both}
+  @keyframes sumi{0%{opacity:0;filter:blur(3px)}40%{opacity:.85}100%{opacity:1;filter:blur(0)}}
+  .rakkan{animation:osu .5s cubic-bezier(.3,1.6,.5,1) 1.7s both}
+  @keyframes osu{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:none}}
+  .hero h1,.hero-txt{animation:fade 1.2s ease .5s both}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+.ei-cap{margin:18px 0 0;font-size:12.5px;line-height:1.8;color:var(--usu);max-width:30em}
+.ei-cap b{font-family:var(--min);color:var(--sumi);font-weight:600;letter-spacing:.12em;margin-right:.6em}
+.lead{margin:0 0 26px;font-size:15.5px;line-height:2.1;color:var(--sumi2)}
+.facts{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule2)}
+.facts li{padding:14px 8px 0 0;font-size:12px;line-height:1.6;color:var(--usu);letter-spacing:.06em}
+.facts li+li{padding-left:14px;border-left:1px solid var(--rule)}
+.facts b{display:block;font-family:var(--min);font-size:24px;font-weight:600;color:var(--sumi);letter-spacing:.04em;line-height:1.35;margin-bottom:2px}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;background:var(--sumi);color:var(--paper);text-decoration:none;font-family:var(--min);font-weight:600;font-size:16px;letter-spacing:.14em;padding:17px 26px;min-width:240px;transition:background .25s}
+.btn:hover{background:#000}
+.btn svg{width:30px;height:10px;flex:none;transition:transform .25s}
+.btn:hover svg{transform:translateX(4px)}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) auto}
+  .hero-txt{grid-column:1/-1;padding-bottom:0}
+  .hero h1{font-size:clamp(26px,7.6vw,38px)}
+  .btn{width:100%}
+}
+
+/* 見出し・共通 */
+.sec{padding:clamp(64px,9vw,120px) 0;border-bottom:1px solid var(--rule)}
+.kick{display:flex;align-items:center;gap:14px;margin:0 0 18px;font-family:var(--min);font-size:13px;letter-spacing:.3em;color:var(--usu)}
+.kick span{font-size:15px;color:var(--sumi)}
+.kick::after{content:"";width:48px;height:1px;background:var(--rule2)}
+.h2{margin:0 0 18px;font-family:var(--min);font-size:clamp(25px,3.2vw,36px);font-weight:600;line-height:1.65;letter-spacing:.12em}
+.sec-lead{margin:0 0 44px;color:var(--sumi2);max-width:38em}
+
+/* 進み方 */
+.steps-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,80px)}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule2)}
+.step{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;padding:26px 0;border-bottom:1px solid var(--rule)}
+.step .no{font-family:var(--min);font-weight:500;font-size:30px;line-height:1.1;color:var(--sumi);text-align:center}
+.step .no small{display:block;font-family:var(--sans);font-size:10.5px;color:var(--usu);letter-spacing:.14em;margin-top:8px}
+.step h3{margin:0 0 4px;font-family:var(--min);font-weight:600;font-size:19px;letter-spacing:.1em}
+.step p{margin:0;font-size:15px;color:var(--sumi2)}
+.steps-note{font-size:12.5px;color:var(--usu);margin:16px 0 0}
+@media (max-width:820px){.steps-grid{grid-template-columns:1fr}}
+
+/* 教室のこと */
+.xfer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,6vw,72px);border-top:1px solid var(--rule2)}
+.xrow{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start;padding:28px 0;border-bottom:1px solid var(--rule)}
+.xrow .mark{font-family:var(--fude);font-size:44px;line-height:1;color:var(--sumi);opacity:.88;text-align:center;filter:url(#nijimi-s)}
+.xrow h3{margin:0 0 4px;font-family:var(--min);font-weight:600;font-size:18px;letter-spacing:.1em}
+.xrow p{margin:0;font-size:15px;color:var(--sumi2)}
+@media (max-width:700px){.xfer{grid-template-columns:1fr}}
+
+/* 時間割と月謝 */
+#time{background-color:var(--paper2);background-image:var(--washi)}
+.tt-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,72px)}
+.tbl-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--sumi);padding-bottom:10px;margin-bottom:4px}
+.tbl-h h3{margin:0;font-family:var(--min);font-weight:600;font-size:18px;letter-spacing:.14em}
+.tbl-h small{font-size:11px;color:var(--usu);letter-spacing:.06em}
+table{width:100%;border-collapse:collapse}
+.tt th,.tt td{font-size:13px;text-align:center;padding:10px 2px;border-bottom:1px solid var(--rule);font-weight:500}
+.tt thead th{font-size:12px;color:var(--usu)}
+.tt tbody th{font-family:var(--min);font-size:18px;font-weight:600;width:40px}
+.tt td span{display:block;line-height:1.5;color:var(--sumi2)}
+.tt .sat span{color:var(--shu)}
+.tt.real th{font-family:var(--min);font-size:15px;font-weight:600;text-align:left;width:auto;padding:16px 14px 16px 0;white-space:nowrap;letter-spacing:.08em}
+.tt.real td{text-align:left;font-size:14.5px;padding:16px 0;color:var(--sumi2)}
+.fare th{text-align:left;font-weight:500;font-size:14.5px;padding:17px 8px 17px 0;border-bottom:1px solid var(--rule);color:var(--sumi2)}
+.fare td{text-align:right;font-family:var(--min);font-size:26px;font-weight:600;white-space:nowrap;border-bottom:1px solid var(--rule);letter-spacing:.02em}
+.fare td small{font-family:var(--sans);font-size:12px;font-weight:500;margin-left:3px;color:var(--sumi2)}
+.tbl-note{font-size:12.5px;color:var(--usu);margin:14px 0 0;line-height:1.8}
+@media (max-width:820px){.tt-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.tt.real tr{display:block;padding:14px 0;border-bottom:1px solid var(--rule)}.tt.real th,.tt.real td{display:block;border:0;padding:0}.tt.real th{margin-bottom:2px}}
+
+/* ごあいさつ */
+.greet{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,7vw,96px);align-items:start}
+.quote{font-family:var(--min);font-weight:600;font-size:clamp(21px,2.4vw,27px);line-height:1.9;letter-spacing:.14em;margin:0}
+.who{margin:0 0 28px;font-family:var(--min);font-weight:600;font-size:18px;letter-spacing:.16em;border-top:1px solid var(--rule2);padding-top:16px;display:inline-block;min-width:14em}
+.who small{display:block;font-family:var(--sans);font-weight:400;font-size:12.5px;color:var(--usu);letter-spacing:.08em}
+.who .ph{background:#EADBD3;padding:2px 8px;font-size:14px;letter-spacing:.04em}
+.greet .body p{margin:0 0 14px;color:var(--sumi2)}
+@media (min-width:821px){.quote{writing-mode:vertical-rl;max-height:15em}}
+@media (max-width:820px){.greet{grid-template-columns:1fr}.quote{margin-bottom:6px}}
+
+/* アクセス */
+.access{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,56px)}
+.place{margin-bottom:26px}
+.place b{display:block;font-family:var(--min);font-weight:600;font-size:clamp(26px,3vw,34px);letter-spacing:.14em;line-height:1.4}
+.place span{font-size:13px;color:var(--usu);letter-spacing:.08em}
+.place .pin{display:none}
+.adl{display:grid;grid-template-columns:auto 1fr;margin:0;border-top:1px solid var(--rule2)}
+.adl dt,.adl dd{margin:0;padding:15px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.adl dt{font-family:var(--min);font-weight:600;color:var(--sumi);padding-right:24px;letter-spacing:.12em}
+.adl dd{color:var(--sumi2)}
+.map{min-height:320px;background:var(--paper2);border:1px solid var(--rule)}
+.map iframe{display:block;width:100%;height:100%;min-height:320px;border:0;filter:grayscale(1) sepia(.18) contrast(.95)}
+@media (max-width:820px){.access{grid-template-columns:1fr}}
+
+/* 体験へ */
+.visit-sec{position:relative;overflow:hidden;background:var(--sumi);color:#EFEAE0;padding:clamp(72px,10vw,130px) 0}
+.visit-sec .wrap{position:relative;z-index:1}
+.visit-sec::after{content:"筆";position:absolute;right:-.06em;bottom:-.2em;font-family:var(--fude);font-size:clamp(260px,42vw,560px);line-height:1;color:#fff;opacity:.05;pointer-events:none}
+.visit-sec .kick{color:#9E978A}.visit-sec .kick span{color:#EFEAE0}.visit-sec .kick::after{background:#5A564F}
+.visit-sec .sec-lead{color:#CFC8BB}
+.how{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid #4F4B45;max-width:620px}
+.how li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid #4F4B45;font-size:15px}
+.how b{font-family:var(--min);color:#fff;font-weight:600;letter-spacing:.12em}
+.visit-sec .btn{background:var(--paper);color:var(--sumi)}
+.visit-sec .btn:hover{background:#fff}
+.note{font-size:12px;color:#A9A296;margin:16px 0 0}
+
+.fab{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(243,240,232,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--rule);transform:translateY(110%);transition:transform .3s}
+.fab.show{transform:none}
+.fab .btn-cta{display:block;text-align:center;background:var(--sumi);color:var(--paper);font-family:var(--min);font-weight:600;letter-spacing:.14em;text-decoration:none;padding:14px}
+@media (min-width:821px){.fab{display:none}}
+
+footer{padding:40px 0 96px;font-size:12.5px;color:var(--usu)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{font-family:var(--min);color:var(--sumi);font-size:16px;letter-spacing:.14em;font-weight:600}
+footer p{margin:4px 0 0}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="nijimi" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="0.9" result="h"/>
+    <feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+    <feMerge><feMergeNode in="h2"/><feMergeNode in="d"/></feMerge>
+  </filter>
+  <filter id="nijimi-s" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="hanga" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="9" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 4.6" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in"/>
+  </filter>
+</svg>
+<a class="skip" href="#top">本文へ移動</a>
+<div class="sample-bar"><b>これは見本ページ（限定版）です</b>｜いろ葉書道教室 様の公式サイトではありません。<b>Web制作 ゆたか</b> がご提案用にお作りしたもので、先生のご紹介は仮の内容です</div>
+
+<header class="band">
+  <div class="wrap">
+    <a class="brand" href="#top" translate="no"><span class="seal" aria-hidden="true">葉</span><span>いろ葉書道教室</span></a>
+    <nav aria-label="ページ内">
+      <a class="nl" href="#route">お稽古の進み方</a>
+      <a class="nl" href="#time">時間割と月謝</a>
+      <a class="nl" href="#access">アクセス</a>
+      <a class="tk" href="#visit">体験を申し込む</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="ei-wrap">
+      <svg class="ei" viewBox="0 0 100 108" role="img" aria-label="筆で書いた「永」の字"><text x="50" y="58" text-anchor="middle" dominant-baseline="central" font-size="96" filter="url(#nijimi)">永</text></svg>
+      <div class="rakkan" aria-hidden="true"><span class="in">葉</span></div>
+    </div>
+    <h1><span class="nb">字を書くことが、</span><span class="nb">好きになる。</span></h1>
+    <div class="hero-txt">
+      <p class="lead">いろ葉書道教室は、愛知県半田市乙川の自宅で開いている、少人数制の書道教室です。年長さんから小学生まで、毛筆と硬筆を、一人ひとりのペースで楽しく学べます。</p>
+      <ul class="facts"><li><b>3,400</b>円からのお月謝</li><li><b>年長</b>さんから小学生</li><li><b>無料</b>体験は随時</li></ul>
+      <a class="btn" href="#visit">体験を申し込む<svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 9h28L20 1" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      <p class="ei-cap"><b>永字八法</b>書の基本となる8つの筆づかい（とめ・はね・はらいなど）が、「永」の一字に入っていると言われます。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="route">
+  <div class="wrap steps-grid">
+    <div>
+      <p class="kick"><span>一</span>お稽古の進み方</p>
+    <h2 class="h2">一画ずつ、<br>ていねいに。</h2>
+      <p class="sec-lead">目的やご都合に合わせて、お稽古の進め方を一緒に決めていきます。</p>
+    </div>
+    <div>
+      <ol class="steps"><li class="step"><span class="no">一<small>体験</small></span><div><h3>無料体験</h3><p>まずは教室の雰囲気を見にきてください。</p></div></li><li class="step"><span class="no">二<small>はじめ</small></span><div><h3>えんぴつの持ち方</h3><p>えんぴつの持ち方、線を書くことから始めます。</p></div></li><li class="step"><span class="no">三<small>かきかた</small></span><div><h3>ひらがな・カタカナ</h3><p>自分の名前やひらがなを覚えて、書けるようにします。</p></div></li><li class="step"><span class="no">四<small>毛筆</small></span><div><h3>毛筆と硬筆へ</h3><p>毛筆に興味が出てきたら、毛筆と硬筆コースへ進めます。</p></div></li><li class="step"><span class="no">五<small>その先</small></span><div><h3>級や段へ</h3><p>毎月の課題で、級や段の取得にも挑戦できます。</p></div></li></ol>
+      <p class="steps-note">※進み方は一例です。実際のお稽古の内容に合わせて差し替えます。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <p class="kick"><span>二</span>教室のこと</p>
+    <h2 class="h2">はじめての方へ</h2>
+    <p class="sec-lead">いろ葉書道教室のお稽古について、少しだけご紹介します。</p>
+    <div class="xfer"><div class="xrow"><span class="mark" aria-hidden="true">か</span><div><h3>かきかたコース</h3><p>硬筆のみ。えんぴつの持ち方、線を書くことから。年長さん〜小学1・2年生くらいまで。</p></div></div><div class="xrow"><span class="mark" aria-hidden="true">筆</span><div><h3>毛筆と硬筆コース</h3><p>小学1・2年生くらいから。1回のお稽古で、硬筆と毛筆の両方を行います。</p></div></div><div class="xrow"><span class="mark" aria-hidden="true">段</span><div><h3>級や段も</h3><p>級や段を取得することもできます（別途、競書代が必要です）。</p></div></div><div class="xrow"><span class="mark" aria-hidden="true">少</span><div><h3>少人数制</h3><p>他の人と比べることなく、それぞれのペースでお稽古できます。</p></div></div></div>
+  </div>
+</section>
+
+<section class="sec" id="time">
+  <div class="wrap">
+    <p class="kick"><span>三</span>時間とお月謝</p>
+    <h2 class="h2">お稽古の時間とお月謝</h2>
+    <p class="sec-lead">空いている時間帯は、体験の際にご相談ください。</p>
+    <div class="tt-grid">
+      <div>
+        <div class="tbl-h"><h3>お稽古の時間</h3><small>教室のブログに載っている時間です</small></div>
+        <table class="tt real"><tr><th scope="row">火曜日 15時〜</th><td>かきかたコース</td></tr><tr><th scope="row">火曜日 16時〜</th><td>かきかたコース・毛筆と硬筆コース</td></tr><tr><th scope="row">金曜日 16時半〜</th><td>毛筆と硬筆コース（小学2年生以上）</td></tr></table>
+        <p class="tbl-note"></p>
+      </div>
+      <div>
+        <div class="tbl-h"><h3>お月謝</h3><small>教室のブログに載っている金額です</small></div>
+        <table class="fare"><tr><th scope="row">かきかたコース（月4回）</th><td>3,400<small>円</small></td></tr><tr><th scope="row">毛筆と硬筆コース（月4回）</th><td>4,000<small>円</small></td></tr><tr><th scope="row">競書代（級・段を取得する場合）</th><td>700<small>円／月</small></td></tr></table>
+        <p class="tbl-note">別途、教材費等が必要です。えんぴつ等の筆記用具、半紙や墨汁は教室で用意しています。祝日等で月3回になる場合があります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="teacher">
+  <div class="wrap greet">
+    <p class="quote">楽しく、<br>上手になりましょう。</p>
+    <div class="body">
+      <p class="kick"><span>四</span>ごあいさつ</p>
+      <h2 class="h2">ごあいさつ</h2>
+      <p class="who"><span class="ph">（先生のお名前が入ります）</span><small>いろ葉書道教室</small></p>
+      <p>上達のペースはそれぞれです。一人ひとりの個性を大切にして、他の人と比べることなく、生徒さんのペースで学んでほしいと思っています。</p><p>（上の一言は見本です。先生ご自身の言葉に差し替えます。）</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="access">
+  <div class="wrap">
+    <p class="kick"><span>五</span>教室の場所</p>
+    <h2 class="h2">教室の場所</h2>
+    <div class="access">
+      <div>
+        <div class="place">
+          <span class="pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11.5A7 7 0 0 1 19 9.5C19 14.7 12 21 12 21z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="9.5" r="2.4" fill="#fff"/></svg></span>
+          <div><b>乙川</b><span>愛知県半田市</span></div>
+        </div>
+        <dl class="adl"><dt>場所</dt><dd>半田市乙川（最寄り駅は乙川駅）</dd><dt>目印</dt><dd>乙川小学校・乙川幼稚園の近く</dd><dt>自転車</dt><dd>駐輪スペースあり（お車は送迎のみ）</dd></dl>
+      </div>
+      <div class="map"><iframe title="いろ葉書道教室の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%E4%B9%99%E5%B7%9D%E9%A7%85%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%8D%8A%E7%94%B0%E5%B8%82&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit-sec" id="visit">
+  <div class="wrap">
+    <p class="kick"><span>六</span>体験のお稽古</p>
+    <h2 class="h2">まずは一度、<br>体験のお稽古へ。</h2>
+    <p class="sec-lead">無料体験は随時行っています。ご質問だけでもお気軽にどうぞ。</p>
+    <ul class="how"><li><b>場所</b><span>半田市乙川（詳しい場所は体験の方にお伝えします）</span></li><li><b>体験</b><span>無料（随時）</span></li></ul>
+    <a class="btn" href="#visit" aria-describedby="ctaNote">メールで体験を申し込む<svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 9h28L20 1" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+    <p class="note" id="ctaNote">※このボタンは見本です。実際のページでは、そのままお申し込みいただけます。</p>
+  </div>
+</section>
+</main>
+
+<div class="fab" id="fab"><a class="btn-cta" href="#visit">体験を申し込む</a></div>
+
+<footer>
+  <div class="wrap">
+    <div><b>いろ葉書道教室</b><p>愛知県半田市乙川</p></div>
+    <p>このページは Web制作 ゆたか がご提案用にお作りした見本です</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var fab=document.getElementById('fab'),hero=document.querySelector('.hero'),visit=document.getElementById('visit');
+  function on(){var vh=window.innerHeight;fab.classList.toggle('show',hero.getBoundingClientRect().bottom<0&&visit.getBoundingClientRect().top>vh)}
+  var tk=false;function req(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;on()})}}
+  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);on();
+})();
+</script>
+</body>
+</html>
