@@ -610,22 +610,22 @@
 .age-note{margin-top:56px}
 /* 保護者さまの声（11/30） */
 .voice{background:var(--cream)}
-.v-list{max-width:760px;margin:0 auto;display:grid;gap:22px}
-.v-card{margin:0;background:var(--white);border-radius:var(--round);padding:clamp(26px,4vw,42px);box-shadow:var(--shadow)}
+.v-list{max-width:820px;margin:0 auto;display:grid;gap:22px}
+/* 12/4 社長「生徒の声の欄が統一感ない」→ 4枚とも同じ形：写真（正方形）＋「誰の声か」の札＋本文。PCは写真が左・スマホは写真が上 */
+.v-card{margin:0;background:var(--white);border-radius:var(--round);padding:clamp(22px,3.4vw,36px);box-shadow:var(--shadow)}
+.v-card .v-photo{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:calc(var(--round) - 6px);margin:0 0 20px}
+.v-card .v-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--cream);border:2px dashed var(--c200,#f3c9bd);color:var(--c600);font-size:13px;font-weight:700;line-height:1.7;text-align:center}
+.v-card .v-ph span{font-size:28px;line-height:1}
+@media(min-width:760px){.v-card{display:grid;grid-template-columns:240px minmax(0,1fr);gap:34px;align-items:start}.v-card .v-photo{margin:0}}
+.v-who{display:inline-block;margin:0 0 14px;padding:5px 14px;border-radius:999px;background:var(--cream);font-size:13px;font-weight:800;color:var(--c600);letter-spacing:.04em}
 .v-card blockquote{margin:0}
-/* 生徒さんの声（12/2 渡部様）：PCは写真と問答を横並び、スマホは縦 */
-.v-card.v-kid .v-photo{aspect-ratio:1/1}
-@media(min-width:760px){.v-kid.v-rev .v-photo{order:2}}
-.v-qa dl{margin:0}
-.v-qa dt{font-size:14px;font-weight:800;color:var(--c600);margin-top:18px}
-.v-qa dt:first-child{margin-top:0}
-.v-qa dt::before{content:"♪ "}
-.v-qa dd{margin:6px 0 0;font-size:15.5px;line-height:1.9;color:var(--n700)}
-@media(min-width:760px){.v-kid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:34px;align-items:center}.v-kid .v-photo{margin:0}}
-.v-card .v-photo{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:calc(var(--round) - 6px);margin:0 0 24px}  /* 12/2 渡部様：3年生・5年生の生徒さんの写真 */
 .v-card blockquote p{font-size:15.5px;line-height:2;color:var(--n700)}
 .v-card blockquote p + p{margin-top:12px}
-.v-card figcaption{margin-top:18px;font-size:14px;font-weight:700;color:var(--c600);text-align:right}
+.v-card dl{margin:0}
+.v-card dt{font-size:14px;font-weight:800;color:var(--c600);margin-top:18px}
+.v-card dt:first-child{margin-top:0}
+.v-card dt::before{content:"♪ "}
+.v-card dd{margin:6px 0 0;font-size:15.5px;line-height:2;color:var(--n700)}
 .pr-grid.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:560px){.pr-grid.three .pr{padding:20px 6px}.pr-grid.three .yen{font-size:26px}.pr-grid.three .yen small{display:block;font-size:11px;margin-top:4px}}
 /* 教室の様子：ピアノとリトミックを分ける（12/2 渡部様） */
@@ -967,26 +967,32 @@
     <div class="v-list">
       <figure class="v-card rv">
         <img class="v-photo" src="seito1.jpg" alt="教室に通う小学3年生と小学5年生の生徒さん" width="1200" height="800" loading="lazy">
-        <blockquote>
+        <div class="v-body">
+          <p class="v-who">小学3年生・小学5年生の保護者さま</p>
+          <blockquote>
           <p>渡部先生にお世話になって約7年が経ちます。娘達はみんな部活動もしているので、なかなか時間が取れず、練習する回数は多くないと思います。忙しいのでピアノはもう無理かな？と思って聞くと、ピアノは辞めたくない！と言います。</p>
           <p>満足に練習できないで教室に行っても、渡部先生はその子の進捗状況に合わせて、無理に進めるのではなく、寄り添っていただけるので子ども達も安心して通えるのだと思います。</p>
           <p>少しずつの歩みですが、楽しんでピアノを長く続けてもらいたいなと思っているので、これからも渡部先生にご指導いただきたいと思っています。</p>
         </blockquote>
-        <figcaption>小学3年生・小学5年生の保護者さま</figcaption>
+        </div>
       </figure>
       <!-- 12/4 15:35 渡部様より：中学2年生の保護者さま（お写真は後日いただく予定） -->
       <figure class="v-card rv">
-        <blockquote>
+        <div class="v-photo v-ph" aria-hidden="true"><span>♪</span>お写真が届いたら<br>ここに入ります</div>
+        <div class="v-body">
+          <p class="v-who">中学2年生の保護者さま</p>
+          <blockquote>
           <p>沙織先生には5歳の頃から長くお世話になっています。先生はいつも明るく前向きに導いてくださり、子どもの「やってみたい！」という気持ちを上手に引き出してくれます。</p>
           <p>ソロや連弾で培った音感や聴く力は、吹奏楽部に入ってからも大いに役立ち、部活動にもすぐに馴染むことができました。また、さまざまなコンクールへの挑戦を先生が温かく支えてくださったおかげで、人前に出る度胸がつき、大きく成長できたと感じています。</p>
           <p>長く楽しく続けられる環境を作っていただき、本当に感謝しています。これからも色々な曲に挑戦しながら、さらに音楽の世界を広げていく姿を楽しみにしています。</p>
         </blockquote>
-        <figcaption>中学2年生の保護者さま</figcaption>
+        </div>
       </figure>
       <!-- 12/2 19:05 渡部様より：生徒さんの声＋発表会の写真（客席はぼかし済み） -->
-      <figure class="v-card v-kid rv">
+      <figure class="v-card rv">
         <img class="v-photo" src="happyokai_karada.jpg" alt="発表会でピアノを弾く生徒さん" width="656" height="656" loading="lazy">
-        <div class="v-qa">
+        <div class="v-body">
+          <p class="v-who">生徒さん</p>
           <dl>
             <dt>ピアノを習って嬉しいことは？</dt>
             <dd>音符が少しずつ読めるようになったことや、リズム感がついたこと！</dd>
@@ -995,20 +1001,19 @@
             <dt>これから弾いてみたい曲は？</dt>
             <dd>むずかしい曲！</dd>
           </dl>
-          <figcaption>生徒さんの声</figcaption>
         </div>
       </figure>
       <!-- 12/4 21:00 渡部様より：生徒さんの声（2人目）＋発表会の写真（客席はすべてぼかし） -->
-      <figure class="v-card v-kid v-rev rv">
+      <figure class="v-card rv">
         <img class="v-photo" src="seito2.jpg" alt="発表会でピアノを弾く生徒さん" width="900" height="900" loading="lazy">
-        <div class="v-qa">
+        <div class="v-body">
+          <p class="v-who">生徒さん</p>
           <dl>
             <dt>ピアノを習って嬉しいことは？</dt>
             <dd>ピアノ出来なかったところが楽しいし、嬉しい‼︎<br>先生が優しいので練習も楽しみに通っています♫</dd>
             <dt>弾けるようになりたい曲は？</dt>
             <dd>グレードテストの曲！<br>「ただ声一つ」が弾けたらいいな</dd>
           </dl>
-          <figcaption>生徒さんの声</figcaption>
         </div>
       </figure>
     </div>
