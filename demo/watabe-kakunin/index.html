@@ -635,6 +635,15 @@
 .news{padding-left:6vw;padding-right:6vw}
 .news .news-list{border-top:none;margin-top:0}
 .photos .strip.one img{width:100%;height:auto;aspect-ratio:1206/880;object-fit:cover;border-radius:var(--round)}
+/* 12/4 渡部様：ピアノの写真を2枚に（発表会のステージ＋レッスン室） */
+.photos .strip.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;max-width:980px;margin:0 auto 46px;padding:0 6vw}
+.photos .strip.two figure{margin:0}
+.photos .strip.two{grid-auto-rows:clamp(280px,33vw,420px)}
+.photos .strip.two figure{height:100%}
+.photos .strip.two img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:var(--round)}
+.photos .strip.two figure:first-child img{object-position:74% 50%}  /* 発表会の看板が切れないように右寄せ */
+.photos .strip.two figure+figure img{object-position:50% 35%}
+@media(max-width:700px){.photos .strip.two{grid-template-columns:1fr;grid-auto-rows:auto}.photos .strip.two img{height:auto;aspect-ratio:1206/880}.photos .strip.two figure+figure img{aspect-ratio:4/5}}
 /* お知らせ＋ブログ */
 .blog-box{margin-top:30px;text-align:center}
 .blog-box p{font-size:15px;color:var(--n700);margin-bottom:14px}
@@ -767,8 +776,10 @@
   <div class="inner">
     <h3 class="ph-label rv"><span>ピアノ</span></h3>
   </div>
-  <div class="strip one">
+  <!-- 12/4 渡部様「ピアノ教室の様子のお写真に追加で」→ 発表会のステージと並べる -->
+  <div class="strip two">
     <figure class="rv"><img src="happyokai.jpg" alt="ピアノ発表会のステージ（グランドピアノと教室の発表会の看板）" width="1206" height="880" loading="lazy"><figcaption>ピアノ発表会のステージ</figcaption></figure>
+    <figure class="rv d1"><img src="piano1.jpg" alt="教室のグランドピアノの前に座る生徒さん" width="900" height="1200" loading="lazy"><figcaption>ピアノのレッスン室</figcaption></figure>
   </div>
   <div class="inner">
     <h3 class="ph-label rv"><span>リトミック</span></h3>
@@ -948,9 +959,18 @@
         </blockquote>
         <figcaption>小学3年生・小学5年生の保護者さま</figcaption>
       </figure>
+      <!-- 12/4 15:35 渡部様より：中学2年生の保護者さま（お写真は後日いただく予定） -->
+      <figure class="v-card rv">
+        <blockquote>
+          <p>沙織先生には5歳の頃から長くお世話になっています。先生はいつも明るく前向きに導いてくださり、子どもの「やってみたい！」という気持ちを上手に引き出してくれます。</p>
+          <p>ソロや連弾で培った音感や聴く力は、吹奏楽部に入ってからも大いに役立ち、部活動にもすぐに馴染むことができました。また、さまざまなコンクールへの挑戦を先生が温かく支えてくださったおかげで、人前に出る度胸がつき、大きく成長できたと感じています。</p>
+          <p>長く楽しく続けられる環境を作っていただき、本当に感謝しています。これからも色々な曲に挑戦しながら、さらに音楽の世界を広げていく姿を楽しみにしています。</p>
+        </blockquote>
+        <figcaption>中学2年生の保護者さま</figcaption>
+      </figure>
       <!-- 12/2 19:05 渡部様より：生徒さんの声＋発表会の写真（客席はぼかし済み） -->
       <figure class="v-card v-kid rv">
-        <img class="v-photo" src="happyokai_kao.jpg" alt="発表会でピアノを弾く生徒さん" width="656" height="656" loading="lazy">
+        <img class="v-photo" src="happyokai_karada.jpg" alt="発表会でピアノを弾く生徒さん" width="656" height="656" loading="lazy">
         <div class="v-qa">
           <dl>
             <dt>ピアノを習って嬉しいことは？</dt>
