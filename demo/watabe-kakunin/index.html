@@ -650,6 +650,18 @@
 /* 12/2 渡部様「白すぎてボタンだと分かりづらい」→ 色を塗ったボタンに（白文字が読める濃さのミント） */
 .btn-blog{background:#27806b;color:#fff;border:2px solid #27806b;box-shadow:0 10px 24px rgba(39,128,107,.32);margin-top:4px}
 .btn-blog:hover{background:#1f6b59;border-color:#1f6b59}
+/* 12/4 社長「スライド式にした方がいい」→ スマホだけ横にスワイプ（次の写真を少しのぞかせる・自動では動かさない）。PCは並べたまま */
+.ph-count{display:none}
+@media(max-width:700px){
+.photos .strip.sw{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:none;margin:0 calc(50% - 50vw);padding:0 22px 4px;scroll-padding:0 22px}
+.photos .strip.sw::-webkit-scrollbar{display:none}
+.photos .strip.sw figure{flex:0 0 80%;margin:0;height:auto;scroll-snap-align:start}
+.photos .strip.sw .rv{opacity:1;transform:none}
+.photos .strip.sw img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.photos .strip.two.sw img{aspect-ratio:1/1}
+.ph-count{display:block;margin:10px 0 40px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--n700)}
+.ph-count span{color:var(--c600)}
+}
 .fblog{margin-top:10px;font-size:14px}.fblog a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
 <script>document.documentElement.classList.remove("no-js");</script>
@@ -777,19 +789,21 @@
     <h3 class="ph-label rv"><span>ピアノ</span></h3>
   </div>
   <!-- 12/4 渡部様「ピアノ教室の様子のお写真に追加で」→ 発表会のステージと並べる -->
-  <div class="strip two">
+  <div class="strip two sw">
     <figure class="rv"><img src="happyokai.jpg" alt="ピアノ発表会のステージ（グランドピアノと教室の発表会の看板）" width="1206" height="880" loading="lazy"><figcaption>ピアノ発表会のステージ</figcaption></figure>
     <figure class="rv d1"><img src="piano1.jpg" alt="教室のグランドピアノの前に座る生徒さん" width="900" height="1200" loading="lazy"><figcaption>ピアノのレッスン室</figcaption></figure>
   </div>
+  <p class="ph-count" aria-hidden="true"><span>1</span> / 2</p>
   <div class="inner">
     <h3 class="ph-label rv"><span>リトミック</span></h3>
   </div>
-  <div class="strip four">
+  <div class="strip four sw">
     <figure class="rv"><img src="yosu1.jpg" alt="リトミックのレッスンの様子" width="675" height="900" loading="lazy"><figcaption>リトミックの様子</figcaption></figure>
     <figure class="rv d1"><img src="yosu2.jpg" alt="リトミックのレッスンの様子" width="675" height="900" loading="lazy"><figcaption>リトミックの様子</figcaption></figure>
     <figure class="rv d2"><img src="yosu3.jpg" alt="リトミックのレッスンの様子" width="675" height="900" loading="lazy"><figcaption>リトミックの様子</figcaption></figure>
     <figure class="rv d3"><img src="kyozai.jpg" alt="リトミックで使う教材（おさんぽのーと・カード・楽器など）" width="1100" height="1100" loading="lazy"><figcaption>リトミックの教材</figcaption></figure>
   </div>
+  <p class="ph-count" aria-hidden="true"><span>1</span> / 4</p>
 </section>
 
 <!-- ============ 年齢から選べるコース ============ -->
@@ -1523,6 +1537,7 @@
       }).catch(function(){ btn.disabled=false; msg.textContent='保存できませんでした。電波のよい所でもう一度押してください。'; });
   };
 })();
+(function(){document.querySelectorAll('.strip.sw').forEach(function(st){var c=st.nextElementSibling;if(!c||!c.classList.contains('ph-count'))return;var n=c.querySelector('span');function up(){var f=st.querySelector('figure');if(!f)return;var w=f.getBoundingClientRect().width+12;var i=Math.round(st.scrollLeft/w)+1;var m=st.querySelectorAll('figure').length;n.textContent=Math.min(Math.max(i,1),m)}st.addEventListener('scroll',function(){requestAnimationFrame(up)},{passive:true})})})();
 </script>
 </body>
 </html>
