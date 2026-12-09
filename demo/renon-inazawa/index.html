@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F2EEE8">
+<title>RENON｜ホームページ案（見本）</title>
+<meta name="description" content="RENONのホームページデザイン案です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<!--
+  暮らしの教室の型 kurashi v2（2026-12-08 社長「安っぽい」→ 作り直し。v1 は kurashi_20261208_安っぽい版.html に残す）
+  v1 が安っぽく見えた理由：太い輪郭＋べた塗りの絵＝クリップアート／丸い書体を字間広く＝幼い・見出しに強弱なし／
+    縫い目の点線・丸の中の一字・吹き出し風の角丸＝手作りのプリント／スマホで申し込みボタンが2つ重なる／地図が空の枠／仮の名前の黄色い帯
+  生成：scripts/mk_demo_kurashi.py 事実.json（"kind" = pan / okashi / ryori / hand で表紙の絵と色を切り替える）
+  作る前に決めた4つ（研究/AIっぽさ点検表.md）
+   お手本：小さなベーカリー・お菓子屋・料理家の、雑誌の1ページ（余白を大きく、見出しを大きく、情報は少なく見せる）
+   色：地・文字・差し色の3色。作る物の色から取り、彩度を落とす。面を塗り分けるのは「時間と料金」の地と「申し込み」の濃い地の2か所だけ
+     パン＝粉の地 #F2EEE8・焦げ茶の字 #2B231C・焼き色 #9A5B2E／お菓子＝粉砂糖の地 #F6F0EE・#30232A・ベリー #934153
+     料理＝白磁の地 #EFEFEA・#22272A・朱 #A6462F／ハンドメイド＝青白磁の地 #EEF0F1・#242A32・呉須 #3D5D7C
+   文字：見出しは明朝（Shippori Mincho・料理本の見出しの格）を大きく字間を詰めて／本文 Zen Kaku Gothic New／数字は Cormorant Garamond（欧文の料理本の数字）
+   並べ方：目的は体験の申し込み。表紙＝見出し→図鑑の挿絵のような細い線の絵→説明→ボタン。区切りは細い実線と余白だけ
+  表紙の絵：4種類すべてこの型の中にあり、生成時に kind 以外を取り除く（ART:種類 〜 /ART の印）。線1.25・塗りは差し色をうすくした1色だけ
+-->
+<style>
+body[data-kind="pan"]{--paper:#F2EEE8;--paper2:#E8E1D6;--ink:#2B231C;--ink2:#564A3F;--usu:#877A6C;--rule:#DAD1C4;--rule2:#BDB0A0;--acc:#9A5B2E;--acc-d:#7A4520}
+body[data-kind="okashi"]{--paper:#F6F0EE;--paper2:#EDE2DF;--ink:#30232A;--ink2:#5B4950;--usu:#8E7B81;--rule:#E0D3D1;--rule2:#C6B3B3;--acc:#934153;--acc-d:#74303F}
+body[data-kind="ryori"]{--paper:#EFEFEA;--paper2:#E3E3DB;--ink:#22272A;--ink2:#4A5052;--usu:#7B8080;--rule:#D6D6CD;--rule2:#B5B6AC;--acc:#A6462F;--acc-d:#84361F;--pale:#E4DDD3}
+body[data-kind="hand"]{--paper:#EEF0F1;--paper2:#E1E6E9;--ink:#242A32;--ink2:#4C5560;--usu:#7D8792;--rule:#D5DBE0;--rule2:#B2BCC5;--acc:#3D5D7C;--acc-d:#2D4862}
+:root{
+  --min:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Zen Kaku Gothic New",system-ui,sans-serif;
+  --num:"Cormorant Garamond","Shippori Mincho",serif;
+}
+body{--pale:color-mix(in srgb,var(--acc) 15%,var(--paper));
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .32  0 0 0 0 .28  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>")}
+#time{background-image:inherit}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.95;letter-spacing:.03em;-webkit-text-size-adjust:100%}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+p,h3{text-wrap:pretty;word-break:auto-phrase}
+h1,h2{text-wrap:balance;word-break:auto-phrase}
+.wrap{max-width:1160px;margin-inline:auto;padding-inline:clamp(20px,5vw,48px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}
+
+.sample-bar{background:var(--ink);color:color-mix(in srgb,var(--paper) 82%,transparent);font-size:12px;line-height:1.65;padding:8px clamp(14px,4vw,32px);overflow-wrap:anywhere}
+.sample-bar b{color:var(--paper);font-weight:500}
+
+/* 上の帯 */
+.band{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.band .wrap{display:flex;align-items:center;gap:16px;min-height:62px}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0;flex:1 1 auto;text-decoration:none;color:var(--ink)}
+.brand span{font-family:var(--min);font-weight:600;font-size:17px;line-height:1.35;letter-spacing:.06em;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;word-break:auto-phrase}
+.brand em{flex:none;font-style:normal;font-size:11px;line-height:1;color:var(--usu);letter-spacing:.1em}
+.band nav{display:flex;align-items:center;gap:26px;flex:none}
+.band nav .nl{font-size:13.5px;text-decoration:none;color:var(--ink2);letter-spacing:.08em}
+.band nav .nl:hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.tk{font-family:var(--min);font-weight:600;color:var(--ink);text-decoration:none;font-size:14px;letter-spacing:.1em;padding:8px 16px;border:1px solid var(--ink);white-space:nowrap;transition:background .2s,color .2s}
+.tk:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:860px){.band nav .nl{display:none}}
+@media (max-width:480px){.brand span{font-size:15px;letter-spacing:.04em}.brand em{display:none}.tk{font-size:12.5px;padding:7px 11px;letter-spacing:.06em}}
+body.long .brand span{font-size:15px}
+@media (max-width:480px){body.long .brand span{font-size:13.5px;letter-spacing:.02em}}
+
+/* 表紙：見出しを大きく、絵は余白の中に大きく */
+.hero{padding:clamp(40px,6vw,88px) 0 clamp(56px,8vw,112px);border-bottom:1px solid var(--rule)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head art" "body art";column-gap:clamp(28px,6vw,88px);align-items:center}
+.hero-head{grid-area:head;align-self:end}
+.hero-body{grid-area:body;align-self:start}
+.art{grid-area:art;margin:0}
+.eyebrow{margin:0 0 6px;font-size:12.5px;letter-spacing:.16em;color:var(--usu)}
+.eyebrow:empty{display:none}
+.logo{margin:0 0 clamp(18px,2.4vw,28px);font-family:var(--min);font-weight:600;font-size:16px;line-height:1.5;letter-spacing:.1em;color:var(--acc-d);overflow-wrap:anywhere;word-break:auto-phrase}
+.logo::after{content:"";display:inline-block;width:40px;height:1px;margin-left:14px;vertical-align:middle;background:var(--rule2)}
+body.xlong .logo{font-size:15px;letter-spacing:.06em}
+.hero h1{margin:0 0 clamp(22px,3vw,34px);font-family:var(--min);font-weight:600;font-size:clamp(34px,4.4vw,56px);line-height:1.32;letter-spacing:.01em;color:var(--ink);font-feature-settings:"palt" 1}
+.hero h1 .nb{display:inline-block}
+.lead{margin:0 0 30px;font-size:15.5px;line-height:2.05;color:var(--ink2);max-width:31em}
+.facts{list-style:none;margin:0 0 34px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule2);max-width:31em}
+.facts li{padding:14px 8px 0 0;font-size:12px;line-height:1.6;color:var(--usu);letter-spacing:.06em;word-break:auto-phrase;text-wrap:balance}
+.facts li+li{padding-left:16px;border-left:1px solid var(--rule)}
+.facts b{display:block;font-family:var(--num);font-weight:600;font-size:27px;line-height:1.3;color:var(--ink);letter-spacing:.01em;font-variant-numeric:lining-nums;white-space:nowrap;margin-bottom:2px}
+@media (max-width:420px){.facts b{font-size:22px}.facts li+li{padding-left:12px}}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;background:var(--acc);color:var(--paper);text-decoration:none;font-family:var(--min);font-weight:600;font-size:16px;letter-spacing:.12em;padding:18px 26px;min-width:260px;border-radius:2px;transition:background .25s}
+.btn:hover{background:var(--acc-d)}
+.btn svg{width:30px;height:10px;flex:none;transition:transform .25s}
+.btn:hover svg{transform:translateX(4px)}
+.art svg{width:100%;height:auto;overflow:visible;color:var(--ink)}
+.art .o{fill:var(--paper)}
+.art .p{fill:var(--pale)}
+.art .h{stroke-width:.8;opacity:.55}
+.art .yu{opacity:.5}
+.art figcaption{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 0;font-size:12px;color:var(--usu);letter-spacing:.1em}
+.art figcaption::before{content:"";width:24px;height:1px;background:var(--rule2)}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:"head" "art" "body"}
+  .art{margin:0 -4px 34px}
+  .btn{width:100%;min-width:0}
+}
+/* 絵：線を引いてから、うすい色をのせる（「動きを減らす」設定・JS が動かないときは最初から完成形） */
+.art svg.draw .ln :is(path,circle,ellipse):not(.ko *){stroke-dasharray:1 1;stroke-dashoffset:1;fill-opacity:0;animation:kaku 1s cubic-bezier(.45,.05,.3,1) var(--d,0s) forwards,nuru .6s ease calc(var(--d,0s) + .7s) forwards}
+.art svg.draw .ko{animation:fadein .6s ease 1.5s both}
+@keyframes kaku{to{stroke-dashoffset:0}}
+@keyframes nuru{to{fill-opacity:1}}
+@keyframes fadein{from{opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+  .hero-head>*,.hero-body>*{animation:agaru .9s ease both}
+  .hero-head>*:nth-child(3){animation-delay:.1s}
+  .hero-body>*{animation-delay:.3s}
+  @keyframes agaru{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+
+/* 節の共通 */
+.sec{padding:clamp(72px,10vw,128px) 0;border-bottom:1px solid var(--rule)}
+.kick{display:flex;align-items:center;gap:14px;margin:0 0 16px;font-size:12.5px;letter-spacing:.2em;color:var(--usu)}
+.kick span{font-family:var(--num);font-weight:600;font-size:20px;letter-spacing:.04em;color:var(--acc);font-variant-numeric:lining-nums}
+.kick::after{content:"";width:40px;height:1px;background:var(--rule2)}
+.h2{margin:0 0 20px;font-family:var(--min);font-weight:600;font-size:clamp(28px,3.6vw,44px);line-height:1.4;letter-spacing:.02em;color:var(--ink);font-feature-settings:"palt" 1}
+.sec-lead{margin:0 0 48px;color:var(--ink2);max-width:36em}
+
+/* 教室のこと：番号と細い線だけで */
+.about-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:start}
+.xfer{counter-reset:x;border-top:1px solid var(--ink)}
+.xrow{counter-increment:x;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--rule)}
+.xrow::before{content:counter(x,decimal-leading-zero);font-family:var(--num);font-weight:600;font-size:22px;line-height:1;color:var(--acc);font-variant-numeric:lining-nums}
+.xrow .mark{display:none}
+.xrow h3{margin:0 0 4px;font-family:var(--min);font-weight:600;font-size:20px;line-height:1.5;letter-spacing:.04em;color:var(--ink)}
+.xrow p{margin:0;font-size:15px;color:var(--ink2)}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr}.about-grid .sec-lead{margin-bottom:8px}}
+
+/* レッスンの流れ：料理本の手順のように、大きな数字と細い線 */
+.route{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:start}
+.route-head{position:sticky;top:110px}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid var(--rule)}
+.step .no{font-family:var(--num);font-weight:500;font-size:46px;line-height:.9;color:var(--acc);font-variant-numeric:lining-nums}
+.step small{display:block;font-size:12px;line-height:1.5;color:var(--usu);letter-spacing:.16em;margin:0 0 4px}
+.step h3{margin:0 0 4px;font-family:var(--min);font-weight:600;font-size:20px;line-height:1.5;letter-spacing:.04em;color:var(--ink)}
+.step p{margin:0;font-size:15px;color:var(--ink2)}
+.steps-note{font-size:12.5px;color:var(--usu);margin:16px 0 0}
+@media (max-width:860px){.route{grid-template-columns:1fr}.route-head{position:static}.route .sec-lead{margin-bottom:8px}}
+@media (max-width:480px){.step{grid-template-columns:48px minmax(0,1fr)}.step .no{font-size:38px}}
+
+/* 時間と料金（面の色 1/2） */
+#time{background-color:var(--paper2)}
+.tt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,88px)}
+.tbl-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:2px}
+.tbl-h h3{margin:0;font-family:var(--min);font-weight:600;font-size:20px;letter-spacing:.08em;color:var(--ink)}
+.tbl-h small{font-size:11.5px;line-height:1.5;color:var(--usu);letter-spacing:.04em}
+table{width:100%;border-collapse:collapse}
+.tt th,.tt td,.fare th,.fare td{border-bottom:1px solid var(--rule2);vertical-align:baseline}
+.tt th{text-align:left;font-family:var(--min);font-weight:600;font-size:16px;padding:16px 18px 16px 0;color:var(--ink);white-space:nowrap;width:1%;letter-spacing:.06em}
+.tt td{font-family:var(--num);font-weight:500;font-size:21px;padding:16px 0;color:var(--ink2);letter-spacing:.02em;font-variant-numeric:lining-nums;word-break:keep-all;overflow-wrap:anywhere}
+.fare th{text-align:left;font-weight:500;font-size:15px;line-height:1.6;padding:18px 10px 18px 0;color:var(--ink2);word-break:auto-phrase}
+.fare td{text-align:right;font-family:var(--num);font-weight:600;font-size:34px;line-height:1.2;white-space:nowrap;color:var(--ink);padding:16px 0;font-variant-numeric:lining-nums}
+.fare td::after{content:attr(data-u);font-family:var(--sans);font-size:12.5px;font-weight:500;margin-left:4px;color:var(--ink2)}
+.tbl-note{font-size:12.5px;color:var(--usu);margin:14px 0 0;line-height:1.8}
+.tbl-note:empty{display:none}
+@media (max-width:820px){.tt-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.tt th,.tt td{display:block;width:auto;border:0;padding:0}.tt tr{display:block;padding:14px 0;border-bottom:1px solid var(--rule2)}.tt th{font-size:15px}.fare td{font-size:30px}}
+
+/* ごあいさつ */
+.greet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,7vw,104px);align-items:start}
+.quote{margin:0;font-family:var(--min);font-weight:600;font-size:clamp(26px,3.2vw,40px);line-height:1.6;letter-spacing:.02em;color:var(--ink);font-feature-settings:"palt" 1;padding-top:22px;border-top:1px solid var(--acc)}
+.who{margin:0 0 22px;font-family:var(--min);font-weight:600;font-size:19px;letter-spacing:.1em;color:var(--ink)}
+.who small{display:block;font-family:var(--sans);font-weight:400;font-size:12.5px;color:var(--usu);letter-spacing:.06em}
+.who .ph{font-family:var(--sans);font-weight:400;font-size:13px;color:var(--usu);letter-spacing:.04em}
+.greet .body p{margin:0 0 14px;color:var(--ink2);font-size:15px}
+@media (max-width:820px){.greet{grid-template-columns:1fr}}
+
+/* 教室の場所：地図が読み込まれる前・読み込めないときは、うすい地図の絵と地名が見える */
+.access{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px)}
+.place{margin-bottom:26px}
+.place b{display:block;font-family:var(--min);font-weight:600;font-size:clamp(28px,3.2vw,38px);letter-spacing:.06em;line-height:1.4;color:var(--ink);overflow-wrap:anywhere;word-break:auto-phrase}
+.place span{font-size:13px;color:var(--usu);letter-spacing:.08em}
+.adl{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0;border-top:1px solid var(--ink)}
+.adl dt,.adl dd{margin:0;padding:15px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.adl dt{font-family:var(--min);font-weight:600;color:var(--ink);padding-right:24px;letter-spacing:.1em;white-space:nowrap}
+.adl dd{color:var(--ink2)}
+.map{position:relative;min-height:340px;background:var(--paper2);overflow:hidden}
+.map-fb{position:absolute;inset:0;display:grid;place-items:center;color:var(--rule2)}
+.map-fb svg{position:absolute;inset:0;width:100%;height:100%}
+.map-fb p{position:relative;margin:34px 0 0;text-align:center;font-family:var(--min);font-weight:600;font-size:18px;letter-spacing:.1em;color:var(--ink2);line-height:1.5}
+.map-fb p small{display:block;font-family:var(--sans);font-weight:400;font-size:11.5px;color:var(--usu);letter-spacing:.06em}
+.map iframe{position:relative;display:block;width:100%;height:100%;min-height:340px;border:0;background:transparent;filter:grayscale(1) sepia(.12) contrast(.95)}
+@media (max-width:820px){.access{grid-template-columns:1fr}}
+
+/* 体験の申し込み（面の色 2/2：文字の色を地に） */
+.visit-sec{background:var(--ink);color:color-mix(in srgb,var(--paper) 88%,transparent);padding:clamp(80px,11vw,136px) 0}
+.visit-sec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:end}
+.visit-sec .kick{color:color-mix(in srgb,var(--paper) 60%,transparent)}
+.visit-sec .kick span{color:color-mix(in srgb,var(--acc) 45%,var(--paper))}
+.visit-sec .kick::after{background:color-mix(in srgb,var(--paper) 30%,transparent)}
+.visit-sec .h2{color:var(--paper)}
+.visit-sec .sec-lead{color:color-mix(in srgb,var(--paper) 75%,transparent);margin-bottom:0}
+.how{list-style:none;margin:0 0 32px;padding:0;border-top:1px solid color-mix(in srgb,var(--paper) 35%,transparent)}
+.how li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:15px 0;border-bottom:1px solid color-mix(in srgb,var(--paper) 18%,transparent);font-size:15px}
+.how b{font-family:var(--min);font-weight:600;color:var(--paper);letter-spacing:.1em}
+.visit-sec .btn{background:var(--paper);color:var(--ink);width:100%}
+.visit-sec .btn:hover{background:#fff}
+.note{font-size:12px;color:color-mix(in srgb,var(--paper) 55%,transparent);margin:14px 0 0}
+@media (max-width:820px){.visit-sec .wrap{grid-template-columns:1fr}.visit-sec .sec-lead{margin-bottom:8px}}
+
+/* スマホの固定ボタン：表紙のボタンが見えている間と、申し込み欄が見えている間は出さない */
+.fab{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--rule);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility 0s .3s}
+.fab.show{transform:none;visibility:visible;transition:transform .3s}
+.fab a{display:block;text-align:center;background:var(--acc);color:var(--paper);font-family:var(--min);font-weight:600;letter-spacing:.12em;text-decoration:none;padding:14px;border-radius:2px}
+@media (min-width:861px){.fab{display:none}}
+
+footer{padding:44px 0 100px;font-size:12.5px;color:var(--usu)}
+footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap}
+footer b{font-family:var(--min);font-weight:600;font-size:17px;letter-spacing:.08em;color:var(--ink);overflow-wrap:anywhere;word-break:auto-phrase}
+footer p{margin:4px 0 0}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* ===== 写真（2026-12-08 CC0のフリー写真。教室の写真ではないので「写真はイメージです」を必ず添える）=====
+   表紙の写真は文字を重ねない。区切りの帯はスクロールでわずかに動く（GSAP があり「動きを減らす」でない時だけ）。
+   色は型の地の色に寄せる：彩度を少し落とし、地の色をうすく掛ける（--sh-iro・--sh-koi） */
+.shashin-hyoshi,.shashin-obi{margin:0;position:relative}
+.sh-waku{position:relative;overflow:hidden;background:var(--sh-ji,#ddd)}
+.sh-waku img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;filter:saturate(var(--sh-sai,.86))}
+.sh-waku::after{content:"";position:absolute;inset:0;background:var(--sh-iro,#eee);mix-blend-mode:multiply;opacity:var(--sh-koi,.3);pointer-events:none}
+.shashin-hyoshi .sh-waku{aspect-ratio:21/9}
+.shashin-hyoshi figcaption{margin:10px 0 0;text-align:right;font-size:11px;line-height:1.4;letter-spacing:.12em;color:var(--sh-cap,#777)}
+.shashin-obi .sh-waku{height:clamp(220px,32vw,440px)}
+.shashin-obi img{position:absolute;left:0;top:-8%;height:116%;transform:translateY(var(--sh-y,0%))}
+.shashin-obi figcaption{position:absolute;right:12px;bottom:10px;z-index:1;margin:0;font-size:11px;line-height:1;letter-spacing:.1em;color:#fff;background:rgba(24,22,20,.6);padding:6px 9px}
+@media (max-width:760px){.shashin-hyoshi .sh-waku{aspect-ratio:4/3}}
+.hero{--sh-ji:var(--paper2);--sh-iro:var(--paper2);--sh-koi:.45;--sh-sai:.84;--sh-cap:var(--usu)}
+.shashin-obi{--sh-ji:var(--paper2);--sh-iro:var(--paper2);--sh-koi:.4;--sh-sai:.84}
+/* ===== 背景写真の表紙と、色の流れ（2026-12-09 社長「ただの写真貼り付けは意味ない。ページをグラデーションしたり、ページの後ろに写真にしたり。写真の上に言葉」）=====
+   写真は枠に入れず背景に敷き、その上に言葉を重ねる。色は kind ごとの地・字・差し色（パン＝小麦色〜焦げ茶）から作る。紫〜青のよくある色の流れは使わない。
+   表紙に写真が無いとき（photos:false・hero:false・kind=hand）は .has-shashin が付かないので、今までの表紙のまま。
+   ただし区切りの写真があれば（hand の既定）生成器が body に nagare を付け、節の色の流れだけ入れる（12/09）。 */
+/* 表紙：画面いっぱいの写真＋焦げ茶〜焼き色の重ね（斜め）。写真はゆっくり寄る（動きを減らす設定では止める） */
+.hero.has-shashin{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - 62px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(72px,10vw,120px) 0 clamp(150px,16vw,200px);border-bottom:0;background:var(--ink);color:#fff}
+.hero.has-shashin .hero-grid{grid-template-columns:minmax(0,640px);grid-template-areas:"head" "body";justify-content:start;width:100%}
+.hero.has-shashin .art{display:none}
+.hero.has-shashin .shashin-hyoshi{position:absolute;inset:0;z-index:auto}
+.hero.has-shashin .shashin-hyoshi .sh-waku{position:absolute;inset:0;z-index:-2;aspect-ratio:auto;max-height:none;background:var(--ink)}
+.hero.has-shashin .shashin-hyoshi .sh-waku::after{display:none}
+.hero.has-shashin .shashin-hyoshi img{filter:saturate(.85) brightness(.9);transform-origin:70% 45%}
+@media (prefers-reduced-motion:no-preference){
+  .hero.has-shashin .shashin-hyoshi img{animation:yoru 18s ease-in-out infinite alternate}
+  @keyframes yoru{from{transform:scale(1)}to{transform:scale(1.08)}}
+}
+.hero.has-shashin::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(180deg,transparent calc(100% - 220px),color-mix(in srgb,var(--acc) 40%,var(--paper)) calc(100% - 110px),var(--paper) 100%),
+  linear-gradient(72deg,color-mix(in srgb,var(--ink) 90%,transparent) 0%,color-mix(in srgb,var(--ink) 72%,transparent) 38%,color-mix(in srgb,var(--acc) 30%,transparent) 72%,color-mix(in srgb,var(--acc) 8%,transparent) 100%)}
+@media (max-width:860px){
+  .hero.has-shashin{padding-bottom:130px}
+  .hero.has-shashin::before{background:
+    linear-gradient(180deg,transparent calc(100% - 170px),color-mix(in srgb,var(--acc) 40%,var(--paper)) calc(100% - 80px),var(--paper) 100%),
+    linear-gradient(0deg,color-mix(in srgb,var(--ink) 92%,transparent) 0%,color-mix(in srgb,var(--ink) 80%,transparent) 55%,color-mix(in srgb,var(--acc) 22%,transparent) 85%,transparent 100%)}
+}
+.hero.has-shashin .shashin-hyoshi figcaption{position:absolute;z-index:1;top:14px;right:18px;margin:0;font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.85);text-shadow:0 1px 4px rgba(0,0,0,.55)}
+.hero.has-shashin .eyebrow{color:rgba(255,255,255,.75)}
+.hero.has-shashin .logo{color:color-mix(in srgb,var(--acc) 30%,#fff)}
+.hero.has-shashin .logo::after{background:rgba(255,255,255,.5)}
+.hero.has-shashin h1{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.4)}
+.hero.has-shashin .lead{color:rgba(255,255,255,.92);text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.hero.has-shashin .facts{border-top-color:rgba(255,255,255,.45)}
+.hero.has-shashin .facts li{color:rgba(255,255,255,.78)}
+.hero.has-shashin .facts li+li{border-left-color:rgba(255,255,255,.3)}
+.hero.has-shashin .facts b{color:#fff}
+.hero.has-shashin .btn{background:var(--paper);color:var(--ink)}
+.hero.has-shashin .btn:hover{background:#fff}
+
+/* 色の流れ：節の境目の線をやめ、地の色をなめらかにつなぐ（表紙の下 → 淡い地 → 粉の色 → 少し濃く → 申し込みの焦げ茶） */
+:is(body:has(.hero.has-shashin),body.nagare) .sec{border-bottom:0}
+:is(body:has(.hero.has-shashin),body.nagare) #about{background:linear-gradient(180deg,var(--paper) 0,color-mix(in srgb,var(--acc) 6%,var(--paper)) 100%)}
+:is(body:has(.hero.has-shashin),body.nagare) #route{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 6%,var(--paper)) 0,color-mix(in srgb,var(--acc) 12%,var(--paper)) 100%)}
+:is(body:has(.hero.has-shashin),body.nagare) #time{background-color:transparent;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 14%,var(--paper)) 0,var(--paper2) 50%,color-mix(in srgb,var(--acc) 8%,var(--paper)) 100%)}
+:is(body:has(.hero.has-shashin),body.nagare) #teacher{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 8%,var(--paper)) 0,var(--paper) 100%)}
+:is(body:has(.hero.has-shashin),body.nagare) #access{background:linear-gradient(180deg,var(--paper) 0,color-mix(in srgb,var(--acc) 22%,var(--paper)) 100%)}
+:is(body:has(.hero.has-shashin),body.nagare) .visit-sec{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 22%,var(--paper)) 0,color-mix(in srgb,var(--acc) 55%,var(--ink)) 120px,color-mix(in srgb,var(--acc) 20%,var(--ink)) 250px,var(--ink) 100%);padding-top:clamp(230px,22vw,270px)}
+/* 区切りの写真の帯も、上下を前後の節の色へ溶かす */
+:is(body:has(.hero.has-shashin),body.nagare) .shashin-obi .sh-waku::after{mix-blend-mode:normal;opacity:1;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 12%,var(--paper)) 0,transparent 18%,transparent 82%,var(--paper) 100%)}
+
+/* 言葉を重ねる帯：全幅の写真の上に教室の一言。写真だけがゆっくり動き、言葉は止まる */
+.shashin-obi.kotoba .sh-waku{height:clamp(440px,78svh,740px);background:var(--ink)}
+.shashin-obi.kotoba .sh-waku::after,:is(body:has(.hero.has-shashin),body.nagare) .shashin-obi.kotoba .sh-waku::after{mix-blend-mode:normal;opacity:1;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 12%,var(--paper)) 0,color-mix(in srgb,var(--acc) 45%,transparent) 16%,color-mix(in srgb,var(--ink) 62%,transparent) 42%,color-mix(in srgb,var(--ink) 66%,transparent) 64%,color-mix(in srgb,var(--acc) 45%,transparent) 86%,color-mix(in srgb,var(--acc) 14%,var(--paper)) 100%)}
+.kotoba-bun{position:absolute;inset:0;z-index:1;display:grid;place-items:center;margin:0;padding:0 clamp(20px,5vw,48px);text-align:center;pointer-events:none}
+.kotoba-bun span{font-family:var(--min);font-weight:600;font-size:clamp(30px,5vw,64px);line-height:1.5;letter-spacing:.04em;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.45);font-feature-settings:"palt" 1}
+.shashin-obi.kotoba figcaption{bottom:auto;top:calc(16% + 10px);background:none;padding:0;color:rgba(255,255,255,.85);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+
+/* 写真と文字が一体になった見せ場：教室の名前を大きく、焼き色の写真で塗る（飾り。読ませる文字は別にある） */
+.na-shashin{max-width:1160px;margin:0 auto clamp(36px,5vw,64px);padding-inline:clamp(20px,5vw,48px);overflow:hidden}
+.na-shashin i{display:inline-block;max-width:100%;font-style:normal;font-family:var(--min);font-weight:600;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;color:var(--acc);background:var(--ph) 88% 58%/240% auto no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-feature-settings:"palt" 1}
+.na-shashin p{margin:2px 0 0;font-size:11px;letter-spacing:.12em;color:var(--usu)}
+/* 12/09 社長確認「パンのページ中ほどが単調」→ レッスンの流れの番号を大きくして、区切りの写真で塗る（写真があるときだけ。番号ごとに写真の別の所が見える） */
+.steps.sh-no .step{grid-template-columns:120px minmax(0,1fr);align-items:center;padding:20px 0}
+.steps.sh-no .no{font-weight:600;font-size:128px;line-height:.78;letter-spacing:-.02em;padding-bottom:.05em;background:var(--ph) 88% 45%/640% auto no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--acc) 70%,var(--ink))}
+.steps.sh-no .step:nth-child(2) .no{background-position:92% 60%}
+.steps.sh-no .step:nth-child(3) .no{background-position:85% 30%}
+.steps.sh-no .step:nth-child(4) .no{background-position:95% 75%}
+.steps.sh-no .step:nth-child(5) .no{background-position:86% 68%}
+.steps.sh-no .step:nth-child(6) .no{background-position:93% 38%}
+@media (max-width:480px){.steps.sh-no .step{grid-template-columns:76px minmax(0,1fr)}.steps.sh-no .no{font-size:88px}}
+</style>
+
+</head>
+<body data-kind="pan" class=""><a class="skip" href="#top">本文へ移動</a>
+<div class="sample-bar"><b>これは見本ページ（限定版）です</b>｜RENON 様の公式サイトではありません。<b>Web制作 ゆたか</b> がご提案用にお作りしたもので、先生のご紹介は仮の内容です</div>
+
+<header class="band">
+  <div class="wrap">
+    <a class="brand" href="#top" translate="no"><span>RENON</span><em>見本</em></a>
+    <nav aria-label="ページ内">
+      <a class="nl" href="#about">教室のこと</a>
+      <a class="nl" href="#route">レッスンの流れ</a>
+      <a class="nl" href="#time">日程と料金</a>
+      <a class="nl" href="#access">場所</a>
+      <a class="tk" href="#visit">体験を申し込む</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero has-shashin">
+  <div class="wrap hero-grid">
+    <div class="hero-head">
+      <p class="eyebrow"></p>
+      <p class="logo" translate="no">RENON</p>
+      <h1><span class="nb">今月のパンを、</span><span class="nb">少人数で。</span></h1>
+    </div>
+    <figure class="shashin-hyoshi"><div class="sh-waku"><img src="shashin/hyoshi-800.jpg" srcset="shashin/hyoshi-800.jpg 800w, shashin/hyoshi-1600.jpg 1600w" sizes="100vw" width="1600" height="1232" alt="木の台の上で膨らんだパン生地（イメージ写真）" fetchpriority="high" decoding="async" style="object-position:60% 55%"></div><figcaption>写真はイメージです</figcaption></figure>
+    <figure class="art">
+
+      <svg viewBox="20 12 450 312" role="img" aria-label="焼きたてのバゲットとまるいパン、瓶にさした麦の穂の絵">
+        <g class="ln" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M98,150 C96.2,92.0 66.4,74 70,34"/>
+          <path d="M61.5,35.8 C66,35.5 70.3,39.7 70.1,44.2 C65.6,44.5 61.3,40.3 61.5,35.8Z"/>
+          <path d="M76.1,34.3 C78.4,38.2 76.5,43.9 72.3,45.7 C70,41.8 71.9,36.1 76.1,34.3Z"/>
+          <path class="h" d="M63,36 l-6.9,-15 M77,36 l5.1,-15"/>
+          <path d="M63.4,43.5 C67.9,43.2 72.2,47.4 72,51.9 C67.4,52.3 63.1,48.1 63.4,43.5Z"/>
+          <path d="M78,42 C80.2,46 78.3,51.7 74.2,53.4 C71.9,49.5 73.8,43.8 78,42Z"/>
+          <path class="h" d="M64.9,43.7 l-6.9,-15 M78.9,43.7 l5.1,-15"/>
+          <path d="M65.2,51.3 C69.8,50.9 74.1,55.1 73.8,59.7 C69.3,60 65,55.8 65.2,51.3Z"/>
+          <path d="M79.8,49.8 C82.1,53.7 80.2,59.4 76,61.2 C73.8,57.2 75.7,51.5 79.8,49.8Z"/>
+          <path class="h" d="M66.7,51.5 l-6.9,-15 M80.7,51.5 l5.1,-15"/>
+          <path d="M67.1,59 C71.6,58.7 75.9,62.9 75.7,67.4 C71.2,67.7 66.9,63.5 67.1,59Z"/>
+          <path d="M81.7,57.5 C84,61.4 82.1,67.1 77.9,68.9 C75.6,65 77.5,59.3 81.7,57.5Z"/>
+          <path d="M69,66.7 C73.5,66.4 77.8,70.6 77.6,75.1 C73,75.5 68.7,71.3 69,66.7Z"/>
+          <path d="M83.6,65.2 C85.8,69.2 83.9,74.9 79.8,76.6 C77.5,72.7 79.4,67 83.6,65.2Z"/>
+          <path d="M70.8,74.5 C75.4,74.1 79.7,78.3 79.4,82.9 C74.9,83.2 70.6,79 70.8,74.5Z"/>
+          <path d="M85.4,73 C87.7,76.9 85.8,82.6 81.6,84.4 C79.4,80.4 81.3,74.7 85.4,73Z"/>
+          <path d="M112,150 C113.4,89.0 130.8,68 128,28"/>
+          <path d="M121.3,28.5 C125.6,29.9 128.1,35.3 126.3,39.5 C122,38.1 119.5,32.7 121.3,28.5Z"/>
+          <path d="M136,29.4 C136.7,33.8 132.9,38.5 128.4,38.6 C127.7,34.2 131.5,29.5 136,29.4Z"/>
+          <path class="h" d="M121,30 l-5.3,-15 M135,30 l6.7,-15"/>
+          <path d="M120.2,36.7 C124.6,38 127.1,43.5 125.2,47.6 C120.9,46.3 118.4,40.8 120.2,36.7Z"/>
+          <path d="M134.9,37.5 C135.7,42 131.9,46.6 127.3,46.8 C126.6,42.3 130.4,37.7 134.9,37.5Z"/>
+          <path class="h" d="M119.9,38.1 l-5.3,-15 M133.9,38.1 l6.7,-15"/>
+          <path d="M119.2,44.8 C123.5,46.1 126,51.6 124.2,55.7 C119.8,54.4 117.3,48.9 119.2,44.8Z"/>
+          <path d="M133.9,45.6 C134.6,50.1 130.8,54.7 126.3,54.9 C125.5,50.4 129.3,45.8 133.9,45.6Z"/>
+          <path class="h" d="M118.9,46.3 l-5.3,-15 M132.9,46.3 l6.7,-15"/>
+          <path d="M118.1,52.9 C122.4,54.3 124.9,59.7 123.1,63.9 C118.8,62.5 116.3,57.1 118.1,52.9Z"/>
+          <path d="M132.8,53.8 C133.5,58.2 129.7,62.9 125.2,63 C124.5,58.6 128.3,53.9 132.8,53.8Z"/>
+          <path d="M117,61.1 C121.4,62.4 123.9,67.9 122,72 C117.7,70.7 115.2,65.2 117,61.1Z"/>
+          <path d="M131.7,61.9 C132.5,66.4 128.7,71 124.1,71.2 C123.4,66.7 127.2,62.1 131.7,61.9Z"/>
+          <path d="M116,69.2 C120.3,70.5 122.8,76 121,80.1 C116.6,78.8 114.1,73.3 116,69.2Z"/>
+          <path d="M130.7,70 C131.4,74.5 127.6,79.1 123.1,79.3 C122.3,74.8 126.1,70.2 130.7,70Z"/>
+          <path d="M104,150 C104.0,85.0 100.0,60 100,20"/>
+          <path d="M92.5,21 C97,21.6 100.3,26.6 99.1,31 C94.6,30.4 91.3,25.4 92.5,21Z"/>
+          <path d="M107.2,20.8 C108.6,25.1 105.6,30.3 101.2,31.2 C99.8,26.9 102.8,21.7 107.2,20.8Z"/>
+          <path class="h" d="M93,22 l-6,-15 M107,22 l6,-15"/>
+          <path d="M92.7,29.7 C97.2,30.3 100.6,35.3 99.4,39.7 C94.9,39.1 91.6,34.1 92.7,29.7Z"/>
+          <path d="M107.5,29.5 C108.9,33.8 105.9,39 101.4,39.9 C100,35.5 103,30.4 107.5,29.5Z"/>
+          <path class="h" d="M93.3,30.7 l-6,-15 M107.3,30.7 l6,-15"/>
+          <path d="M93,38.3 C97.5,38.9 100.8,43.9 99.7,48.3 C95.2,47.7 91.8,42.7 93,38.3Z"/>
+          <path d="M107.8,38.1 C109.2,42.5 106.2,47.6 101.7,48.5 C100.3,44.2 103.3,39 107.8,38.1Z"/>
+          <path class="h" d="M93.5,39.3 l-6,-15 M107.5,39.3 l6,-15"/>
+          <path d="M93.3,47 C97.8,47.6 101.1,52.6 99.9,57 C95.4,56.4 92.1,51.4 93.3,47Z"/>
+          <path d="M108,46.8 C109.4,51.1 106.4,56.3 102,57.2 C100.6,52.9 103.6,47.7 108,46.8Z"/>
+          <path d="M93.5,55.7 C98,56.3 101.4,61.3 100.2,65.7 C95.7,65.1 92.4,60.1 93.5,55.7Z"/>
+          <path d="M108.3,55.5 C109.7,59.8 106.7,65 102.2,65.9 C100.8,61.5 103.8,56.4 108.3,55.5Z"/>
+          <path d="M93.8,64.3 C98.3,64.9 101.6,69.9 100.5,74.3 C96,73.7 92.6,68.7 93.8,64.3Z"/>
+          <path d="M108.6,64.1 C110,68.5 107,73.6 102.5,74.5 C101.1,70.2 104.1,65 108.6,64.1Z"/>
+          <path class="o" d="M80,150 C78,144 86,140 96,140 L112,140 C122,140 130,144 128,150 L130,158 C146,166 150,180 150,196 L150,262 C150,272 142,276 132,276 L76,276 C66,276 58,272 58,262 L58,196 C58,180 62,166 78,158Z"/>
+          <path d="M78,158 L130,158 M64,190 C64,176 72,168 82,164"/>
+          <path class="h" d="M138,186 l0,70 M144,196 l0,52"/>
+          <path class="o" d="M26,292 C26,281 36,276 56,276 L428,270 C446,270 456,277 456,288 C456,299 446,305 428,305 L56,310 C36,310 26,303 26,292Z"/>
+          <path d="M26,292 L26,298 C26,309 36,316 56,316 L428,311 C446,311 456,305 456,294 L456,288"/>
+          <path class="h" d="M70,300 C150,296 260,298 330,293 M120,286 C200,282 300,284 400,280"/>
+          <path class="p" d="M262,262 C258,214 292,184 338,184 C386,184 418,212 414,258 C412,278 378,290 338,290 C296,290 264,281 262,262Z"/>
+          <path d="M286,226 C312,204 364,202 392,222"/>
+          <path d="M290,232 C318,214 360,212 388,228"/>
+          <path d="M296,254 C322,240 360,240 384,250"/>
+          <path class="h" d="M400,236 l6,10 M394,252 l8,10 M384,264 l8,10 M370,272 l6,9 M354,276 l4,8"/>
+          <g class="ko" fill="currentColor" stroke="none" opacity=".5"><circle cx="312" cy="200" r=".9"/><circle cx="330" cy="196" r=".9"/><circle cx="348" cy="198" r=".9"/><circle cx="366" cy="204" r=".9"/><circle cx="322" cy="210" r=".9"/><circle cx="356" cy="212" r=".9"/><circle cx="378" cy="212" r=".9"/><circle cx="300" cy="214" r=".9"/></g>
+          <g transform="translate(46 262) rotate(-13)"><path class="p" d="M0,0 C0,-21 14,-24 40,-24 L262,-24 C292,-24 306,-14 306,0 C306,14 292,23 262,23 L40,23 C14,23 0,20 0,0Z"/><path d="M34,9 C52,-10 74,-17 94,-13"/><path d="M40,11 C58,-2 76,-7 94,-13"/><path d="M92,9 C110,-10 132,-17 152,-13"/><path d="M98,11 C116,-2 134,-7 152,-13"/><path d="M150,9 C168,-10 190,-17 210,-13"/><path d="M156,11 C174,-2 192,-7 210,-13"/><path d="M208,9 C226,-10 248,-17 268,-13"/><path d="M214,11 C232,-2 250,-7 268,-13"/><path class="h" d="M28,17 l3,5 M40,17 l3,5 M52,17 l3,5 M64,17 l3,5 M76,17 l3,5 M88,17 l3,5 M100,17 l3,5 M112,17 l3,5 M124,17 l3,5 M136,17 l3,5 M148,17 l3,5 M160,17 l3,5 M172,17 l3,5 M184,17 l3,5 M196,17 l3,5 M208,17 l3,5 M220,17 l3,5 M232,17 l3,5 M244,17 l3,5 M256,17 l3,5 M268,17 l3,5 M280,17 l3,5"/></g>
+          <g class="ko" fill="currentColor" stroke="none" opacity=".45"><circle cx="60" cy="296" r="1"/><circle cx="84" cy="302" r="1"/><circle cx="110" cy="299" r="1"/><circle cx="236" cy="292" r="1"/><circle cx="250" cy="298" r="1"/><circle cx="420" cy="296" r="1"/><circle cx="436" cy="290" r="1"/></g>
+        </g>
+      </svg>
+      <figcaption>焼きたてのバゲットと、まるいパン</figcaption>
+
+    </figure>
+    <div class="hero-body">
+      <p class="lead">RENON（レノン）は、愛知県稲沢市の自宅パン教室です。少人数制で、月ごとにメニューが変わります。12月はくるみデニッシュ、1月はシナモンシュガーと黒ごまのベーグルです。</p>
+      <ul class="facts"><li><b>少人数</b>のパン教室</li><li><b>毎月</b>変わるメニュー</li><li><b>W</b>レッスンも</li></ul>
+      <a class="btn" id="heroBtn" href="#visit">体験を申し込む<svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 9h28L20 1" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="na-shashin" aria-hidden="true"><i style="--ph:url(shashin/obi1-800.jpg);font-size:min(29.3vw,333px)">RENON</i><p>写真はイメージです</p></div>
+  <div class="wrap about-grid">
+    <div class="sec-head">
+      <p class="kick"><span>01</span>教室のこと</p>
+      <h2 class="h2">はじめての方へ</h2>
+      <p class="sec-lead">RENONのレッスンについて、少しだけご紹介します。</p>
+    </div>
+    <div class="xfer"><div class="xrow"><span class="mark" aria-hidden="true">月</span><div><h3>毎月のメニュー</h3><p>月ごとに、季節のパンを。</p></div></div><div class="xrow"><span class="mark" aria-hidden="true">胡</span><div><h3>くるみデニッシュ</h3><p>12月はくるみデニッシュ。</p></div></div><div class="xrow"><span class="mark" aria-hidden="true">輪</span><div><h3>ベーグル</h3><p>1月はシナモンシュガーと黒ごまのベーグル。</p></div></div><div class="xrow"><span class="mark" aria-hidden="true">二</span><div><h3>Wレッスン</h3><p>2種類を一度に作るレッスンも。</p></div></div></div>
+  </div>
+</section>
+
+<section class="sec" id="route">
+  <div class="wrap route">
+    <div class="route-head sec-head">
+      <p class="kick"><span>02</span>レッスンの流れ</p>
+      <h2 class="h2">こねて、焼いて、<br>持ち帰る。</h2>
+      <p class="sec-lead">はじめての方も、ひとつずつ順番にお伝えします。</p>
+    </div>
+    <div>
+      <ol class="steps sh-no" style="--ph:url(shashin/obi2-800.jpg)"><li class="step"><span class="no">1</span><div><small>予約</small><h3>日にちを選ぶ</h3><p>月ごとの日程表から選べます。</p></div></li><li class="step"><span class="no">2</span><div><small>こねる</small><h3>生地づくり</h3><p>少人数で、ていねいに。</p></div></li><li class="step"><span class="no">3</span><div><small>焼く</small><h3>焼き上げ</h3><p>10時ごろから13時ごろまで。</p></div></li><li class="step"><span class="no">4</span><div><small>持ち帰る</small><h3>焼きたてを</h3><p>焼きたてのパンをお持ち帰り。</p></div></li></ol>
+      <p class="steps-note">※流れは一例です。実際のレッスンの内容に合わせて差し替えます。</p>
+    </div>
+  </div>
+</section>
+
+<figure class="shashin-obi kotoba"><div class="sh-waku"><img src="shashin/obi1-800.jpg" srcset="shashin/obi1-800.jpg 800w, shashin/obi1-1600.jpg 1600w" sizes="100vw" width="1600" height="1200" alt="食パンの切り口（イメージ写真）" loading="lazy" decoding="async" style="object-position:50% 55%"></div><p class="kotoba-bun"><span>今月は、<br>どのパンを焼こう。</span></p><figcaption>写真はイメージです</figcaption></figure>
+<section class="sec" id="time">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kick"><span>03</span>時間と料金</p>
+      <h2 class="h2">レッスンの日と料金</h2>
+      <p class="sec-lead">空いている日や時間は、体験の際にご相談ください。</p>
+    </div>
+    <div class="tt-grid">
+      <div>
+        <div class="tbl-h"><h3>レッスンの日</h3><small>教室のブログに載っている時間です</small></div>
+        <table class="tt"><tr><th scope="row">午前</th><td>10:00ごろ〜13:00ごろ</td></tr><tr><th scope="row">午後</th><td>13:30〜</td></tr></table>
+        <p class="tbl-note">曜日は月ごとの日程表でご案内しています。</p>
+      </div>
+      <div>
+        <div class="tbl-h"><h3>料金</h3><small>教室のブログに載っている金額です</small></div>
+        <table class="fare"><tr><th scope="row">くるみデニッシュ（12月）</th><td data-u="円">4,000</td></tr><tr><th scope="row">ベーグル（1月）</th><td data-u="円">3,500</td></tr><tr><th scope="row">Wレッスン（1月）</th><td data-u="円">7,000</td></tr></table>
+        <p class="tbl-note">教室のブログに載っている金額です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="teacher">
+  <div class="wrap greet">
+    <p class="quote">今月は、<br>どのパンを焼こう。</p>
+    <div class="body">
+      <p class="kick"><span>04</span>先生のこと</p>
+      <h2 class="h2">ごあいさつ</h2>
+      <p class="who"><span>吉岡 里美</span><small>RENON</small></p>
+      <p>※ここには先生のご紹介文が入ります。ご経歴やレッスンで大切にされていることを3〜5行いただければ、読みやすく整えます。</p>
+    </div>
+  </div>
+</section>
+
+<figure class="shashin-obi"><div class="sh-waku"><img src="shashin/obi2-800.jpg" srcset="shashin/obi2-800.jpg 800w, shashin/obi2-960.jpg 960w" sizes="100vw" width="960" height="638" alt="パンとにんにく（イメージ写真）" loading="lazy" decoding="async" style="object-position:50% 50%"></div><figcaption>写真はイメージです</figcaption></figure>
+<section class="sec" id="access" style="border-bottom:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kick"><span>05</span>アクセス</p>
+      <h2 class="h2">教室の場所</h2>
+    </div>
+    <div class="access">
+      <div>
+        <div class="place"><b>稲沢</b><span>愛知県稲沢市</span></div>
+        <dl class="adl"><dt>場所</dt><dd>愛知県稲沢市朝府町（自宅）</dd><dt>人数</dt><dd>少人数制</dd></dl>
+      </div>
+      <div class="map">
+        <div class="map-fb" aria-hidden="true">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-linecap="round">
+            <path d="M-10,212 C80,196 150,222 230,200 S360,160 410,170" stroke-width="14" opacity=".35"/>
+            <path d="M-10,80 L410,118 M-10,150 L410,140 M60,-10 L96,310 M180,-10 L168,310 M300,-10 L330,310" stroke-width="5"/>
+            <path d="M-10,40 L410,58 M-10,260 L410,250 M130,-10 L124,310 M240,-10 L250,310 M360,-10 L380,310 M-10,116 C100,110 200,96 410,80" stroke-width="1.5"/>
+            <path d="M200,128 C193,119 188,113 188,107 A12,12 0 0 1 212,107 C212,113 207,119 200,128Z" stroke-width="1.3" stroke="var(--acc)"/><circle cx="200" cy="107" r="3.5" stroke-width="1.2" stroke="var(--acc)"/>
+          </svg>
+          <p>稲沢<small>愛知県稲沢市</small></p>
+        </div>
+        <iframe title="RENONのあたりの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%E6%84%9B%E7%9F%A5%E7%9C%8C%E7%A8%B2%E6%B2%A2%E5%B8%82%E6%9C%9D%E5%BA%9C%E7%94%BA&amp;output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit-sec" id="visit">
+  <div class="wrap">
+    <div>
+      <p class="kick"><span>06</span>体験レッスン</p>
+      <h2 class="h2">まずは一度、<br>体験レッスンへ。</h2>
+      <p class="sec-lead">体験のご希望や、ご質問はメールでお気軽にどうぞ。</p>
+    </div>
+    <div>
+      <ul class="how"><li><b>12月</b><span>くるみデニッシュ</span></li><li><b>料金</b><span>3,500円〜</span></li></ul>
+      <a class="btn" href="#visit" aria-describedby="ctaNote">メールで体験を申し込む<svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 9h28L20 1" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      <p class="note" id="ctaNote">※このボタンは見本です。実際のページでは、そのままお申し込みいただけます。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="fab" id="fab"><a href="#visit">体験を申し込む</a></div>
+
+<footer>
+  <div class="wrap">
+    <div><b>RENON</b><p>愛知県稲沢市</p></div>
+    <p>このページは Web制作 ゆたか がご提案用にお作りした見本です</p>
+  </div>
+</footer>
+
+<script>
+/* 表紙の絵：線を1本ずつ引く（動きを減らす設定では何もしない＝完成形のまま） */
+(function(){
+  var svg=document.querySelector('.art svg');
+  if(!svg||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var els=svg.querySelectorAll('.ln path,.ln circle,.ln ellipse'),n=0;
+  for(var i=0;i<els.length;i++){var el=els[i];if(el.closest('.ko'))continue;el.setAttribute('pathLength','1');el.style.setProperty('--d',Math.min(n*0.035,1.2).toFixed(3)+'s');n++;}
+  svg.classList.add('draw');
+})();
+/* スマホの固定ボタン：表紙のボタンが画面の上に抜けてから出す。申し込み欄が見えたら隠す */
+(function(){
+  var fab=document.getElementById('fab'),btn=document.getElementById('heroBtn'),visit=document.getElementById('visit');
+  function on(){var vh=window.innerHeight;fab.classList.toggle('show',btn.getBoundingClientRect().bottom<0&&visit.getBoundingClientRect().top>vh)}
+  var tk=false;function req(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;on()})}}
+  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);on();
+})();
+</script>
+<!-- 動き：GSAP＋ScrollTrigger（指紋つき）。読めなくても本文はそのまま見える。隠すのは GSAP が動いたときだけ・7秒で必ず戻す -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function(){
+  "use strict";
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  var all=[];
+  function fuwa(sel, trig, opt){
+    var g=gsap.utils.toArray(sel); if(!g.length) return;
+    all=all.concat(g);
+    gsap.from(g, Object.assign({y:18, opacity:0, duration:.9, ease:"power2.out", stagger:.1, clearProps:"transform,opacity",
+      scrollTrigger:{trigger:trig||g[0], start:"top 86%", once:true}}, opt||{}));
+  }
+  /* 節の見出し → 中身を順に。段落ひとつずつは動かさない（盛りすぎ防止） */
+  gsap.utils.toArray(".sec-head, .visit-sec .wrap > div").forEach(function(h){ fuwa(h, h, {stagger:0}); });
+  fuwa(".xfer .xrow", ".xfer", {stagger:.08});
+  fuwa(".steps .step", ".steps", {stagger:.1});
+  fuwa(".greet .quote", ".greet");
+  setTimeout(function(){ gsap.set(all, {clearProps:"transform,opacity"}); }, 7000);
+  addEventListener("load", function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+<script>
+/* 写真の帯：スクロールでわずかに写真が動く（2026-12-08）。GSAP が読めない・JSが止まる・「動きを減らす」設定では動かさない（写真は普通に見える） */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!window.gsap||!window.ScrollTrigger)return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray(".shashin-obi").forEach(function(f){
+    gsap.fromTo(f,{"--sh-y":"-5%"},{"--sh-y":"5%",ease:"none",scrollTrigger:{trigger:f,start:"top bottom",end:"bottom top",scrub:.5}});
+  });
+})();
+</script>
+</body>
+</html>
