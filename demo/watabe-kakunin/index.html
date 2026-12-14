@@ -646,6 +646,13 @@
 .photos .strip.two figure:first-child img{object-position:74% 50%}  /* 発表会の看板が切れないように右寄せ */
 .photos .strip.two figure+figure img{object-position:50% 35%}
 @media(max-width:700px){.photos .strip.two{grid-template-columns:1fr;grid-auto-rows:auto}.photos .strip.two img{height:auto;aspect-ratio:1206/880}.photos .strip.two figure+figure img{aspect-ratio:4/5}}
+/* 12/14 渡部様の写真追加：ピアノ＝縦2枚（pair）、発表会＝横3枚（trio） */
+.photos .strip.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:820px;margin:0 auto 46px;padding:0 6vw}
+.photos .strip.pair figure,.photos .strip.trio figure{margin:0}
+.photos .strip.pair img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:var(--round)}
+.photos .strip.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1100px;margin:0 auto 46px;padding:0 6vw}
+.photos .strip.trio img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--round)}
+.photos .strip.trio figure:last-child img{object-position:74% 50%}
 /* お知らせ＋ブログ */
 .blog-box{margin-top:30px;text-align:center}
 .blog-box p{font-size:15px;color:var(--n700);margin-bottom:14px}
@@ -661,6 +668,8 @@
 .photos .strip.sw .rv{opacity:1;transform:none}
 .photos .strip.sw img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .photos .strip.two.sw img{aspect-ratio:1/1}
+.photos .strip.trio.sw figure{flex:0 0 88%}
+.photos .strip.trio.sw img{aspect-ratio:4/3}
 .ph-count{display:block;margin:10px 0 40px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--n700)}
 .ph-count span{color:var(--c600)}
 }
@@ -790,12 +799,22 @@
   <div class="inner">
     <h3 class="ph-label rv"><span>ピアノ</span></h3>
   </div>
-  <!-- 12/4 渡部様「ピアノ教室の様子のお写真に追加で」→ 発表会のステージと並べる -->
-  <div class="strip two sw">
-    <figure class="rv"><img src="happyokai.jpg" alt="ピアノ発表会のステージ（グランドピアノと教室の発表会の看板）" width="1206" height="880" loading="lazy"><figcaption>ピアノ発表会のステージ</figcaption></figure>
+  <!-- 12/14 渡部様「教室の様子写真です・楽譜に薄くぼかし」→ レッスンの様子を足し、ピアノは縦の写真2枚に -->
+  <div class="strip pair sw">
+    <figure class="rv"><img src="lesson1.jpg" alt="グランドピアノでレッスンを受ける生徒さん" width="900" height="1200" loading="lazy"><figcaption>レッスンの様子</figcaption></figure>
     <figure class="rv d1"><img src="piano1.jpg" alt="教室のグランドピアノの前に座る生徒さん" width="900" height="1200" loading="lazy"><figcaption>ピアノのレッスン室</figcaption></figure>
   </div>
   <p class="ph-count" aria-hidden="true"><span>1</span> / 2</p>
+  <div class="inner">
+    <h3 class="ph-label rv"><span>発表会</span></h3>
+  </div>
+  <!-- 12/14 渡部様「発表会の写真・生徒さんのお顔ぼかし」→ 集合写真2枚（生徒さんのお顔だけぼかし）＋前からのステージ -->
+  <div class="strip trio sw">
+    <figure class="rv"><img src="happyokai_g1.jpg" alt="ピアノ発表会の集合写真（生徒さんのお顔はぼかしています）" width="1400" height="1050" loading="lazy"><figcaption>ピアノ発表会</figcaption></figure>
+    <figure class="rv d1"><img src="happyokai_g2.jpg" alt="ピアノ発表会の集合写真（生徒さんのお顔はぼかしています）" width="1400" height="1050" loading="lazy"><figcaption>ピアノ発表会</figcaption></figure>
+    <figure class="rv d2"><img src="happyokai.jpg" alt="ピアノ発表会のステージ（グランドピアノと教室の発表会の看板）" width="1206" height="880" loading="lazy"><figcaption>発表会のステージ</figcaption></figure>
+  </div>
+  <p class="ph-count" aria-hidden="true"><span>1</span> / 3</p>
   <div class="inner">
     <h3 class="ph-label rv"><span>リトミック</span></h3>
   </div>
