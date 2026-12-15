@@ -685,6 +685,24 @@
 .ph-count{display:block;margin:10px 0 40px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--n700)}
 .ph-count span{color:var(--c600)}
 }
+/* 12/15 社長「写真はスライドで見れるようにした方がいい」→ 発表会・リトミックはPCでも横スライド（矢印ボタン＋枚数）。高さをそろえて写真の縦横はそのまま */
+.sw-wrap{position:relative}
+.sw-btn{display:none}
+@media(min-width:701px){
+.photos .strip.sw.five,.photos .strip.sw.four{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;max-width:1100px;margin:0 auto;padding:0 6vw 6px;scroll-padding:0 6vw}
+.photos .strip.sw.five::-webkit-scrollbar,.photos .strip.sw.four::-webkit-scrollbar{display:none}
+.photos .strip.sw.five figure,.photos .strip.sw.four figure,.photos .strip.sw.five figure.tate{flex:0 0 auto;grid-column:auto;height:clamp(300px,34vw,430px);margin:0;scroll-snap-align:start}
+.photos .strip.sw.five figure img,.photos .strip.sw.four figure img,.photos .strip.sw.five figure.tate img,.photos .strip.sw.five figure:nth-child(-n+3) img{height:100%;width:auto;max-width:none;aspect-ratio:auto;object-fit:cover}
+.photos .strip.sw .rv{opacity:1;transform:none}
+.sw-wrap .sw-btn{display:grid;place-items:center;position:absolute;top:calc(50% - 26px);z-index:3;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--c600);box-shadow:0 8px 22px rgba(0,0,0,.16);cursor:pointer;transition:opacity .2s,transform .2s}
+.sw-wrap .sw-btn:hover{transform:scale(1.06)}
+.sw-wrap .sw-btn svg{width:22px;height:22px}
+.sw-wrap .sw-btn.prev{left:max(12px,calc(50% - 550px - 6px))}
+.sw-wrap .sw-btn.next{right:max(12px,calc(50% - 550px - 6px))}
+.sw-wrap .sw-btn[disabled]{opacity:0;pointer-events:none}
+.sw-wrap+.ph-count,.sw-wrap .ph-count{display:block;margin:12px 0 44px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--n700)}
+.sw-wrap+.ph-count span{color:var(--c600)}
+}
 .fblog{margin-top:10px;font-size:14px}.fblog a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
 <script>document.documentElement.classList.remove("no-js");</script>
@@ -1596,7 +1614,7 @@
       }).catch(function(){ btn.disabled=false; msg.textContent='保存できませんでした。電波のよい所でもう一度押してください。'; });
   };
 })();
-(function(){document.querySelectorAll('.strip.sw').forEach(function(st){var c=st.nextElementSibling;if(!c||!c.classList.contains('ph-count'))return;var n=c.querySelector('span');function up(){var f=st.querySelector('figure');if(!f)return;var w=f.getBoundingClientRect().width+12;var i=Math.round(st.scrollLeft/w)+1;var m=st.querySelectorAll('figure').length;n.textContent=Math.min(Math.max(i,1),m)}st.addEventListener('scroll',function(){requestAnimationFrame(up)},{passive:true})})})();
+(function(){var ar='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';document.querySelectorAll('.strip.sw').forEach(function(st){var c=st.nextElementSibling;var n=c&&c.classList.contains('ph-count')?c.querySelector('span'):null;var fs=[].slice.call(st.querySelectorAll('figure'));function idx(){var b=st.getBoundingClientRect().left+parseFloat(getComputedStyle(st).scrollPaddingLeft||0);var k=0,d=1e9;fs.forEach(function(f,i){var x=Math.abs(f.getBoundingClientRect().left-b);if(x<d){d=x;k=i}});if(st.scrollLeft+st.clientWidth>=st.scrollWidth-4)k=fs.length-1;return k}var pv,nx;function up(){var k=idx();if(n)n.textContent=k+1;if(pv){pv.disabled=st.scrollLeft<=4;nx.disabled=st.scrollLeft+st.clientWidth>=st.scrollWidth-4}}if(st.classList.contains('five')||st.classList.contains('four')){var w=document.createElement('div');w.className='sw-wrap';st.parentNode.insertBefore(w,st);w.appendChild(st);pv=document.createElement('button');pv.type='button';pv.className='sw-btn prev';pv.setAttribute('aria-label','前の写真');pv.innerHTML=ar.replace('M9 5l7 7-7 7','M15 5l-7 7 7 7');nx=document.createElement('button');nx.type='button';nx.className='sw-btn next';nx.setAttribute('aria-label','次の写真');nx.innerHTML=ar;w.appendChild(pv);w.appendChild(nx);function go(t){var k=Math.min(Math.max(idx()+t,0),fs.length-1);st.scrollTo({left:fs[k].offsetLeft-fs[0].offsetLeft,behavior:'smooth'})}pv.addEventListener('click',function(){go(-1)});nx.addEventListener('click',function(){go(1)})}st.addEventListener('scroll',function(){requestAnimationFrame(up)},{passive:true});window.addEventListener('resize',up);window.addEventListener('load',up);fs.forEach(function(f){var im=f.querySelector('img');if(im&&!im.complete)im.addEventListener('load',up)});up()})})();
 </script>
 </body>
 </html>
