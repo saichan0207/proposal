@@ -703,6 +703,16 @@
 .sw-wrap+.ph-count,.sw-wrap .ph-count{display:block;margin:12px 0 44px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--n700)}
 .sw-wrap+.ph-count span{color:var(--c600)}
 }
+/* 12/15 社長「レッスンの様子の写真だけなんでこんなに大きいの？」→ 写真の欄の高さを全部そろえる（PC：ピアノの2枚もスライドと同じ高さ／スマホ：全スライド同じ高さ） */
+@media(min-width:701px){
+.photos .strip.pair.sw{display:flex;justify-content:center;gap:16px;max-width:1100px;margin:0 auto 46px;padding:0 6vw}
+.photos .strip.pair.sw figure{flex:0 0 auto;height:clamp(300px,34vw,430px);margin:0}
+.photos .strip.pair.sw img{height:100%;width:auto;aspect-ratio:auto;object-fit:cover}
+}
+@media(max-width:700px){
+.photos .strip.sw figure,.photos .strip.trio.sw figure,.photos .strip.five.sw figure,.photos .strip.five.sw figure.tate{flex:0 0 auto;height:62vw;max-width:84vw}
+.photos .strip.sw figure img,.photos .strip.two.sw img,.photos .strip.trio.sw img,.photos .strip.five.sw figure img,.photos .strip.five.sw figure.tate img{height:100%;width:auto;max-width:84vw;aspect-ratio:auto;object-fit:cover}
+}
 .fblog{margin-top:10px;font-size:14px}.fblog a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
 <script>document.documentElement.classList.remove("no-js");</script>
