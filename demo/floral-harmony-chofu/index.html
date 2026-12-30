@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Floral Harmony♪｜東京都調布市のプリザーブドフラワー教室（ご提案用デザイン案）</title>
+<meta name="theme-color" content="#f5eee8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../flower-img/hero_sun.jpg">
+<style>
+:root{--cream:#f5eee8;--paper:#fbf7f3;--sand:#eedfd7;--ink:#2d2826;--sub:#57504b;--mute:#86756e;--brown:#36402f;--terra:#9c5557;--line:rgba(45,40,38,.15);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-size:14.5px;line-height:1.9;letter-spacing:.04em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.serif{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-weight:500}
+.en{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;letter-spacing:.01em}
+.eyebrow{font-size:10.5px;letter-spacing:.28em;color:var(--mute);text-transform:uppercase}
+.wrap{padding:0 26px;max-width:560px;margin:0 auto}
+.num{font-family:"Cormorant Garamond",serif;font-weight:500;font-variant-numeric:lining-nums}
+
+/* ご提案用の帯 */
+.teian{position:relative;z-index:30;background:var(--brown);color:#eef0e6;font-size:11px;letter-spacing:.08em;text-align:center;padding:7px 12px;line-height:1.5}
+
+/* 表紙 */
+.hero{position:relative;height:100svh;min-height:600px;max-height:980px;overflow:hidden;color:#fff8f0;background:#857168}
+.hero .ph{position:absolute;inset:0;animation:drift 32s ease-in-out infinite alternate}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero .cloud{opacity:0;animation:cloud 18s ease-in-out 3s infinite}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.08) translate(-1.2%,-.6%)}}
+@keyframes cloud{0%,30%{opacity:0}48%,62%{opacity:.92}80%,100%{opacity:0}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,32,28,.32) 0%,rgba(38,32,28,0) 18%,rgba(38,32,28,0) 54%,rgba(38,32,28,.62) 100%);pointer-events:none}
+.nav{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px 22px}
+.logo{font-family:"Cormorant Garamond",serif;font-size:25px;letter-spacing:.01em;line-height:1}
+.logo i{font-weight:400}
+.burger{width:44px;height:44px;margin-right:-11px;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:inherit}
+.burger span{display:block;width:22px;height:9px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
+.hero .copy{position:absolute;z-index:3;left:24px;right:24px;bottom:max(44px,env(safe-area-inset-bottom))}
+.hero .place{font-size:11px;letter-spacing:.3em;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,8.6vw,40px);line-height:1.45;letter-spacing:.06em}
+.hero h1 .en{font-size:clamp(34px,10vw,46px);display:block;line-height:1.1;margin-top:8px}
+.hero .ln{display:block;overflow:hidden}
+.hero .ln>span{display:block;transform:translateY(105%);transition:transform 1.4s var(--ease)}
+.hero .fade{opacity:0;transition:opacity 1.2s ease 1.1s}
+.on .hero .ln>span{transform:none}
+.on .hero .ln:nth-child(2)>span{transition-delay:.12s}
+.on .hero .ln:nth-child(3)>span{transition-delay:.3s}
+.on .hero .fade{opacity:1}
+.pill{display:inline-flex;align-items:center;gap:12px;margin-top:26px;background:#fff8f0;color:var(--ink);border-radius:99px;padding:13px 26px;font-size:13px;letter-spacing:.12em;transition:transform .3s var(--ease)}
+.pill:active{transform:scale(.97)}
+.pill .ar{transition:transform .4s var(--ease)}
+.pill:hover .ar{transform:translateX(4px)}
+.ghost{display:inline-flex;align-items:center;border:1px solid currentColor;border-radius:99px;padding:10px 22px;font-size:12px;letter-spacing:.14em}
+
+/* メニュー */
+.menu{position:fixed;inset:0;z-index:40;background:var(--cream);color:var(--ink);display:flex;flex-direction:column;padding:20px 26px 36px;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s}
+.menu.open{opacity:1;visibility:visible}
+.menu .top{display:flex;justify-content:space-between;align-items:center}
+.menu .x{width:44px;height:44px;margin-right:-11px;background:none;border:0;font-size:26px;line-height:1;color:var(--ink);cursor:pointer}
+.menu ul{list-style:none;margin:auto 0}
+.menu li{border-top:1px solid var(--line)}
+.menu li:last-child{border-bottom:1px solid var(--line)}
+.menu li a{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;font-size:24px}
+.menu li a .en{font-size:15px;color:var(--mute)}
+.menu li{opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.menu.open li{opacity:1;transform:none}
+.menu.open li:nth-child(2){transition-delay:.05s}.menu.open li:nth-child(3){transition-delay:.1s}.menu.open li:nth-child(4){transition-delay:.15s}.menu.open li:nth-child(5){transition-delay:.2s}.menu.open li:nth-child(6){transition-delay:.25s}
+.menu .mfoot{font-size:12px;color:var(--mute)}
+
+/* 出てくる動き */
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv[data-d="1"]{transition-delay:.1s}.rv[data-d="2"]{transition-delay:.2s}.rv[data-d="3"]{transition-delay:.3s}
+.mask{overflow:hidden}
+.mask img{transform:scale(1.12);transition:transform 1.8s var(--ease)}
+.mask.in img{transform:scale(1)}
+
+section{scroll-margin-top:10px}
+
+/* 紹介 */
+.intro{padding:88px 0 76px}
+.intro h2{font-size:27px;line-height:1.62;margin:18px 0 22px}
+.intro h2 .en{font-size:32px;color:var(--terra)}
+.intro p{color:var(--sub)}
+.photoL{margin:46px 0 0 26px;position:relative;max-width:560px}
+.photoL .mask{border-radius:2px 0 0 2px}
+.photoL img{width:100%;height:440px;object-fit:cover;object-position:40% 50%}
+.cap{font-size:10.5px;color:var(--mute);letter-spacing:.1em;margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:46px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:16px 0 14px;text-align:center}
+.facts div+div{border-left:1px solid var(--line)}
+.facts .num{font-size:34px;line-height:1.1;display:block}
+.facts small{font-size:11px;color:var(--mute);letter-spacing:.08em}
+
+/* クラス */
+.classes{padding:76px 0 70px;background:var(--sand)}
+.classes h2{font-size:30px;line-height:1.38;margin:14px 0 34px}
+.cls{display:grid;grid-template-columns:108px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line);align-items:center}
+.cls:last-of-type{border-bottom:1px solid var(--line)}
+.cls .mask{width:108px;height:132px;border-radius:2px}
+.cls img{width:100%;height:100%;object-fit:cover}
+.cls h3{font-size:19px;margin-bottom:6px;line-height:1.4}
+.cls h3 .en{font-size:15px;color:var(--mute);margin-left:6px}
+.cls>div{min-width:0}
+.cls p{font-size:12.5px;line-height:1.75;color:var(--sub);overflow-wrap:anywhere}
+.cls .tag{display:inline-block;margin-top:8px;font-size:11px;color:var(--terra);letter-spacing:.1em}
+.classes .more{margin-top:30px;color:var(--ink)}
+
+/* 時間割 */
+.tt{padding:84px 0 70px}
+.tt h2{font-size:30px;margin:14px 0 8px}
+.tt .note{font-size:12px;color:var(--mute);margin-bottom:24px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:11px;color:var(--sub);margin-bottom:18px}
+.legend span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--c)}
+.day{display:grid;grid-template-columns:46px 1fr;border-top:1px solid var(--line);padding:16px 0}
+.day:last-of-type{border-bottom:1px solid var(--line)}
+.day .d{font-family:"Shippori Mincho",serif;font-size:23px;line-height:1.25}
+.day .d small{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:12px;color:var(--mute);letter-spacing:.04em}
+.row{display:grid;grid-template-columns:94px 1fr;font-size:13.5px;line-height:1.55;padding:5px 0}
+.row .t{font-variant-numeric:tabular-nums;color:var(--sub);font-size:13px}
+.row b{font-weight:500}
+.row b::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-left:7px;vertical-align:2px;background:var(--c,transparent)}
+.row small{display:block;font-size:11.5px;color:var(--mute);line-height:1.6}
+.tt .after{font-size:12px;color:var(--sub);margin-top:18px;line-height:1.8}
+
+/* はじめての方へ */
+.faq{padding:80px 0 76px;background:var(--paper)}
+.faq h2{font-size:28px;line-height:1.5;margin:14px 0 30px}
+.qa{padding:22px 0;border-top:1px solid var(--line)}
+.qa:last-of-type{border-bottom:1px solid var(--line)}
+.qa h3{font-size:17px;line-height:1.55;display:grid;grid-template-columns:30px 1fr}
+.qa h3 .en{color:var(--terra);font-size:20px;line-height:1.3}
+.qa p{font-size:13px;color:var(--sub);padding-left:30px;margin-top:8px;line-height:1.85}
+
+/* 料金 */
+.price{padding:84px 0 84px}
+.price h2{font-size:30px;margin:14px 0 6px}
+.price .lead{font-size:13px;color:var(--sub)}
+.pcard{background:var(--paper);border:1px solid var(--line);padding:26px 22px 18px;margin-top:22px}
+.pcard h3{font-size:18px;line-height:1.5}
+.pcard h3 .min{display:inline-block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;letter-spacing:.1em;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin-left:8px;vertical-align:3px}
+.pcard .what{font-size:12px;color:var(--mute);margin:4px 0 12px;line-height:1.7}
+.pr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px dashed var(--line);font-size:13.5px}
+.pr .y{font-size:25px;white-space:nowrap}
+.pr .y small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;margin-left:2px}
+.pr.first .y{color:var(--terra)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.tags span{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--sub)}
+.price .small{font-size:11.5px;color:var(--mute);margin-top:12px}
+
+/* 講師 */
+.teacher{padding:0 0 90px}
+.teacher .mask{height:300px;margin:0 26px 0 0;border-radius:0 2px 2px 0}
+.teacher .mask img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.teacher h2{font-size:30px;margin:14px 0 2px}
+.teacher h2 .en{font-size:20px;color:var(--mute);margin-left:8px}
+.teacher .role{font-size:12px;color:var(--mute);margin-bottom:16px}
+.teacher p{color:var(--sub)}
+.teacher ul{list-style:none;margin-top:22px;border-top:1px solid var(--line)}
+.teacher li{font-size:12.5px;color:var(--sub);padding:11px 0;border-bottom:1px solid var(--line);line-height:1.6}
+
+/* 締め */
+.end{background:var(--brown);color:#f3f1ea;padding:90px 0 calc(40px + env(safe-area-inset-bottom));overflow:hidden}
+.end h2{font-size:31px;line-height:1.5;margin:16px 0 18px}
+.end h2 .en{font-size:35px;color:#e7b3ab}
+.end p{color:#d5d9cc;font-size:13px}
+.end .btns{margin-top:30px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.end .pill{margin-top:0}
+.end .ghost{color:#f3f1ea}
+.end .reply{font-size:11.5px;color:#b4bba9;margin-top:14px}
+.end .foot{margin-top:70px;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:12.5px;color:#cdd2c3}
+.end .mark{margin-top:44px;font-family:"Cormorant Garamond",serif;font-size:clamp(60px,19vw,92px);line-height:1;color:#f3f1ea;letter-spacing:-.01em;white-space:nowrap}
+.end .small{margin-top:22px;font-size:10.5px;color:#a3ab98;line-height:1.75}
+
+/* 作品（フラワーだけの節） */
+.works{padding:80px 0 74px;background:var(--paper)}
+.works h2{font-size:30px;line-height:1.38;margin:14px 0 10px}
+.works .lead{font-size:12.5px;color:var(--sub);margin-bottom:26px}
+.wk{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 26px 6px;scrollbar-width:none;overscroll-behavior-x:contain}
+.wk::-webkit-scrollbar{display:none}
+.wk figure{flex:0 0 72%;max-width:330px;scroll-snap-align:start;scroll-margin-left:26px}
+.wk .mask{aspect-ratio:4/5;border-radius:2px}
+.wk img{width:100%;height:100%;object-fit:cover}
+.wk figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:11px;font-size:13.5px;line-height:1.5}
+.wk figcaption .tag{font-size:11px;color:var(--terra);letter-spacing:.1em;white-space:nowrap}
+.wkbar{display:flex;justify-content:space-between;align-items:center;margin:18px 26px 0;font-size:11px;color:var(--mute);letter-spacing:.12em}
+.wkbar .track{flex:1;height:1px;background:var(--line);margin:0 14px;position:relative}
+.wkbar .track i{position:absolute;left:0;top:-1px;height:3px;width:16.6%;background:var(--terra);transition:transform .35s var(--ease)}
+h1,h2,h3,p,.row b,.row small,.tag{text-wrap:pretty;word-break:auto-phrase}
+.cls h3 .en{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  .wkbar .track i{transition:none}
+  .hero .ph,.hero .cloud{animation:none}
+  .rv,.mask img,.hero .ln>span,.hero .fade{transition:none;opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+<div class="teian">戸上順子様へのご提案用デザイン案です（非公開）</div>
+<section class="hero" id="top">
+  <div class="ph"><img src="../flower-img/hero_sun.jpg" alt="窓辺に飾った、枯れない花のアレンジ" fetchpriority="high"><img class="cloud" src="../flower-img/hero_cloud.jpg" alt=""></div>
+  <div class="nav"><a class="logo" href="#top">Floral <i>Harmony</i></a><button class="burger" aria-label="メニューを開く" id="openMenu"><span></span></button></div>
+  <div class="copy">
+    <div class="place fade">東京都調布市</div>
+    <h1 class="serif"><span class="ln"><span>お話しながら、</span></span><span class="ln"><span>花を楽しむ時間。</span></span><span class="ln"><span class="en">floral harmony.</span></span></h1>
+    <a class="pill fade" href="#contact">体験レッスンを申し込む <span class="ar">→</span></a>
+  </div>
+</section>
+<nav class="menu" id="menu" aria-hidden="true">
+  <div class="top"><span class="logo">Floral <i>Harmony</i></span><button class="x" id="closeMenu" aria-label="メニューを閉じる">×</button></div>
+  <ul><li><a href="#classes">レッスン<span class="en">lessons</span></a></li><li><a href="#works">作品<span class="en">works</span></a></li><li><a href="#faq">はじめての方へ<span class="en">first time</span></a></li><li><a href="#teacher">講師について<span class="en">teacher</span></a></li><li><a href="#contact">体験・お問い合わせ<span class="en">contact</span></a></li></ul>
+  <p class="mfoot">東京都調布市（自宅教室）</p>
+</nav>
+<section class="intro" id="about">
+  <div class="wrap">
+    <div class="eyebrow rv">About</div>
+    <h2 class="serif rv" data-d="1">コースでなくても、<br>1回から。<br><span class="en">small class.</span></h2>
+    <p class="rv" data-d="2">調布市の自宅で、プリザーブドフラワーとアーティフィシャルフラワーの教室を開いています。少人数制で、親切・丁寧に。趣味で楽しむお花から、基礎から学ぶコース、資格をめざすコースまで、ご自身のスタイルに合わせて受講いただけます。</p>
+    <div class="facts rv"><div><span class="num">2014</span><small>年から FEJライセンススクール</small></div><div><span class="num">1</span><small>回から 単発で</small></div><div><span class="num">2</span><small>つの協会の認定</small></div></div>
+  </div>
+  <div class="photoL"><div class="mask rv"><img src="../flower-img/about.jpg" alt="バラとユーカリのアレンジ" loading="lazy"></div><p class="cap">写真はイメージです</p></div>
+</section>
+<section class="classes" id="classes"><div class="wrap">
+    <div class="eyebrow rv">Lessons</div>
+    <h2 class="serif rv" data-d="1">はじめての方も、<br>資格をめざす方も。</h2>
+    <div class="cls rv"><div class="mask"><img src="../flower-img/bud.jpg" alt="" loading="lazy"></div><div><h3 class="serif">シーズナリーレッスン<span class="en">seasonal</span></h3><p>お正月のしつらえ、クリスマスのドアハンギング。季節の作品を1回で。</p><span class="tag">単発で受講できます</span></div></div><div class="cls rv"><div class="mask"><img src="../flower-img/wreath.jpg" alt="" loading="lazy"></div><div><h3 class="serif">ベーシックコース<span class="en">basic</span></h3><p>基礎を学びながら、作りたいものを形にするコースです。</p><span class="tag">基礎から</span></div></div><div class="cls rv"><div class="mask"><img src="../flower-img/box.jpg" alt="" loading="lazy"></div><div><h3 class="serif">資格取得・販売コース<span class="en">diploma</span></h3><p>FEJライセンススクールとして、資格取得コースと販売コースも受けられます。</p><span class="tag">FEJ</span></div></div>
+    
+  </div></section>
+<section class="works" id="works">
+  <div class="wrap">
+    <div class="eyebrow rv">Works</div>
+    <h2 class="serif rv" data-d="1">レッスンで、<br>つくれるもの。</h2>
+    <p class="lead rv" data-d="2">季節ごとに、つくる花が変わります。写真はイメージです。</p>
+  </div>
+  <div class="wk" id="wk"><figure><div class="mask"><img src="../flower-img/wreath.jpg" alt="季節のリース" loading="lazy"></div><figcaption><span>季節のリース</span><span class="tag">New year</span></figcaption></figure><figure><div class="mask"><img src="../flower-img/box.jpg" alt="ボックスアレンジ" loading="lazy"></div><figcaption><span>ボックスアレンジ</span><span class="tag">Gift</span></figcaption></figure><figure><div class="mask"><img src="../flower-img/bud.jpg" alt="一輪のバラ" loading="lazy"></div><figcaption><span>一輪のバラ</span><span class="tag">Trial</span></figcaption></figure><figure><div class="mask"><img src="../flower-img/about.jpg" alt="バラとユーカリ" loading="lazy"></div><figcaption><span>バラとユーカリ</span><span class="tag">Seasonal</span></figcaption></figure><figure><div class="mask"><img src="../flower-img/side.jpg" alt="窓辺のアレンジ" loading="lazy"></div><figcaption><span>窓辺のアレンジ</span><span class="tag">Interior</span></figcaption></figure><figure><div class="mask"><img src="../flower-img/boxtop.jpg" alt="ギフトのボックス" loading="lazy"></div><figcaption><span>ギフトのボックス</span><span class="tag">Order</span></figcaption></figure></div>
+  <div class="wkbar"><span class="num">01</span><span class="track"><i id="wkbar"></i></span><span class="num">06</span></div>
+</section>
+<section class="faq" id="faq"><div class="wrap">
+    <div class="eyebrow rv">First time</div>
+    <h2 class="serif rv" data-d="1">はじめての方も、<br>大丈夫です。</h2>
+    <div class="qa rv"><h3 class="serif"><span class="en">Q.</span>体験はできますか？</h3><p>体験レッスンはいつでも承っています。</p></div><div class="qa rv"><h3 class="serif"><span class="en">Q.</span>コースに入らないと通えませんか？</h3><p>いいえ。単発のレッスンだけでも受講いただけます。</p></div><div class="qa rv"><h3 class="serif"><span class="en">Q.</span>オーダーや出張もお願いできますか？</h3><p>メモリアルフラワー（仏花）などのオーダーや、出張レッスンも承っています。</p></div>
+  </div></section>
+<section class="teacher" id="teacher">
+  <div class="mask rv"><img src="../flower-img/side.jpg" alt="" loading="lazy"></div>
+  <div class="wrap" style="margin-top:44px">
+    <div class="eyebrow rv">Teacher</div>
+    <h2 class="serif rv" data-d="1">戸上 順子<span class="en">togami</span></h2>
+    <p class="role rv" data-d="1">Floral Harmony♪ 主宰</p>
+    <p class="rv" data-d="2">フレッシュフラワーのコーディネーター・インストラクターとして、専門学校やカルチャーで講師を務めました。子育てで一度お休みしたあとプリザーブドフラワーに出会い、いつまでも変わらない美しさに魅了されました。</p>
+    <ul class="rv"><li>JPFA ディプロマ</li><li>FEJ ライセンススクール</li><li>JPFA 認定会員教室</li></ul>
+  </div>
+</section>
+<section class="end" id="contact">
+  <div class="wrap">
+    <div class="eyebrow rv" style="color:#b9c2ad">Contact</div>
+    <h2 class="serif rv" data-d="1">まずは1日体験から。<br><span class="en">flowers that stay.</span></h2>
+    <p class="rv" data-d="2">レッスンのこと、作品のこと、なんでもどうぞ。</p>
+    <div class="btns rv">
+      <a class="pill" href="mailto:f.harmonymail@gmail.com?subject=%E4%BD%93%E9%A8%93%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">メールで問い合わせる <span class="ar">→</span></a>
+      <a class="ghost" href="https://ameblo.jp/floral-harmony/" target="_blank" rel="noopener">ブログを見る</a>
+    </div>
+    <div class="foot"><a href="#classes">レッスン</a><a href="#works">作品</a><a href="#faq">はじめての方へ</a><a href="#teacher">講師について</a></div>
+    <div class="mark" style="font-size:min(11.5vw,92px)">Floral <i>Harmony</i></div>
+    <p class="small">ご提案用のデザイン案です。ブログ（2026年12月の記事）をもとに作りました。日程・料金は変わっていることがあります。写真はイメージです（Blenderで作った花の写真。素材：ambientCG、CC0）。このページは検索に出ない設定で、2週間で閉じます。</p>
+  </div>
+</section>
+<script>
+/* 出てくる動き */
+requestAnimationFrame(()=>document.body.classList.add("on"));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rv,.mask").forEach(el=>io.observe(el));
+
+/* メニュー */
+const m=document.getElementById("menu");
+const setMenu=o=>{m.classList.toggle("open",o);m.setAttribute("aria-hidden",!o);document.body.style.overflow=o?"hidden":"";};
+document.getElementById("openMenu").onclick=()=>setMenu(true);
+document.getElementById("closeMenu").onclick=()=>setMenu(false);
+m.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+
+/* 作品の横すべりの目印 */
+const wk=document.getElementById("wk"),bar=document.getElementById("wkbar");
+if(wk&&bar){const n=wk.children.length;bar.style.width=(100/n)+"%";wk.addEventListener("scroll",()=>{const p=wk.scrollLeft/Math.max(1,wk.scrollWidth-wk.clientWidth);bar.style.transform=`translateX(${p*(n-1)*100}%)`;},{passive:true});}
+</script>
+</body>
+</html>
